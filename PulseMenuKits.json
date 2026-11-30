@@ -4302,6 +4302,26 @@
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
+          },
+          {
+            "Shortname": "hazmatsuit",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "smallbackpack",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 7,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
           }
         ]
       }
