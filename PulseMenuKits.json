@@ -4024,6 +4024,86 @@
         "Chat Command": "",
         "Items": [
           {
+            "Shortname": "pants",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "shoes.boots",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 1,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "roadsign.gloves",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 2,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "coffeecan.helmet",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 3,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "roadsign.jacket",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 4,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "hoodie",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 5,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "roadsign.kilt",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 6,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "largebackpack",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 7,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
             "Shortname": "metal.refined",
             "Amount": 1000,
             "Skin Id": 0,
