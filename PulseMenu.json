@@ -1,0 +1,28 @@
+{
+  "Version Number": {
+    "Major": 1,
+    "Minor": 4,
+    "Patch": 0
+  },
+  "Chat Commands": [
+    "menu",
+    "info",
+    "nav"
+  ],
+  "Shop Chat Commands": [
+    "shop",
+    "store"
+  ],
+  "Server Name": "PULSE RUST 10X",
+  "Title Part 1": "WELCOME TO",
+  "Title Part 2": "PULSE",
+  "Next Wipe UTC": "",
+  "Home Refresh Interval [sec]": 10.0,
+  "Toast Notifications": {
+    "Animation (Fade, Elastic, Stepped)": "Elastic",
+    "Enter Duration [sec]": 0.3,
+    "Hold Duration [sec]": 1.45,
+    "Exit Duration [sec]": 0.23,
+    "Error Toast Cooldown [sec]": 2.0
+  }
+}
