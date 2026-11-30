@@ -5642,7 +5642,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
-        "Command Name": "medical",
+        "Command Name": "med",
         "Chat Command": "",
         "Items": [
           {
