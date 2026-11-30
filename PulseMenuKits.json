@@ -5393,7 +5393,7 @@
             "Contents": []
           },
           {
-            "Shortname": "pistol.semiauto",
+            "Shortname": "pistol.python",
             "Amount": 1,
             "Skin Id": 0,
             "Container": "belt",
@@ -5436,7 +5436,7 @@
           },
           {
             "Shortname": "metal.refined",
-            "Amount": 300,
+            "Amount": 500,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 2,
