@@ -87,7 +87,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "nuclear-resources",
+          "Command Name": "nuclearr",
           "Chat Command": "",
           "Items": [
             {
@@ -200,7 +200,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "nuclear-weapon",
+          "Command Name": "nuclearw",
           "Chat Command": "",
           "Items": [
             {
@@ -667,7 +667,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "nuclear-kitbox",
+          "Command Name": "nucleark",
           "Chat Command": "",
           "Items": [
             {
@@ -820,7 +820,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "nuclear-boom",
+          "Command Name": "nuclearb",
           "Chat Command": "",
           "Items": [
             {
@@ -924,7 +924,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "fusion-resources",
+          "Command Name": "fusionr",
           "Chat Command": "",
           "Items": [
             {
@@ -1037,7 +1037,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "fusion-weapon",
+          "Command Name": "fusionw",
           "Chat Command": "",
           "Items": [
             {
@@ -1329,7 +1329,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "fusion-kitbox",
+          "Command Name": "fusionk",
           "Chat Command": "",
           "Items": [
             {
@@ -1482,7 +1482,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "fusion-boom",
+          "Command Name": "fusionb",
           "Chat Command": "",
           "Items": [
             {
@@ -1576,7 +1576,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "atomic-resources",
+          "Command Name": "atomicr",
           "Chat Command": "",
           "Items": [
             {
@@ -1709,7 +1709,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "atomic-weapon",
+          "Command Name": "atomicw",
           "Chat Command": "",
           "Items": [
             {
@@ -1958,7 +1958,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "decay-resources",
+          "Command Name": "decayr",
           "Chat Command": "",
           "Items": [
             {
@@ -2071,7 +2071,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "decay-weapon",
+          "Command Name": "decayw",
           "Chat Command": "",
           "Items": [
             {
@@ -2307,7 +2307,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "gamma-resources",
+          "Command Name": "gammar",
           "Chat Command": "",
           "Items": [
             {
@@ -2420,7 +2420,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "gamma-weapon",
+          "Command Name": "gammaw",
           "Chat Command": "",
           "Items": [
             {
@@ -2627,7 +2627,7 @@
           "Icon Sprite": "assets/icons/construction.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "raider-architect",
+          "Command Name": "raidera",
           "Chat Command": "",
           "Items": [
             {
@@ -2740,7 +2740,7 @@
           "Icon Sprite": "assets/icons/radiation.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "raider-hazard",
+          "Command Name": "raiderh",
           "Chat Command": "",
           "Items": [
             {
@@ -2953,7 +2953,7 @@
           "Icon Sprite": "assets/icons/electric.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "raider-spark",
+          "Command Name": "raiders",
           "Chat Command": "",
           "Items": [
             {
@@ -3077,7 +3077,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
-          "Command Name": "leader-resources",
+          "Command Name": "leaderr",
           "Chat Command": "",
           "Items": [
             {
@@ -3180,7 +3180,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
-          "Command Name": "leader-weapon",
+          "Command Name": "leaderw",
           "Chat Command": "",
           "Items": [
             {
@@ -3673,7 +3673,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
-          "Command Name": "leader-kitbox",
+          "Command Name": "leaderk",
           "Chat Command": "",
           "Items": [
             {
@@ -3816,7 +3816,7 @@
           "Icon Sprite": "assets/icons/electric.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
-          "Command Name": "leader-support",
+          "Command Name": "leaders",
           "Chat Command": "",
           "Items": [
             {
@@ -4837,7 +4837,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 21600,
           "Max Claims Per Wipe": 0,
-          "Command Name": "resources-kitbox",
+          "Command Name": "gemk",
           "Chat Command": "",
           "Items": [
             {
@@ -4991,7 +4991,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 5400,
           "Max Claims Per Wipe": 0,
-          "Command Name": "resources-farmer",
+          "Command Name": "gemf",
           "Chat Command": "",
           "Items": [
             {
@@ -5075,7 +5075,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 1800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "roam-roamer-t3",
+          "Command Name": "gemt3",
           "Chat Command": "",
           "Items": [
             {
@@ -5236,7 +5236,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 1800,
           "Max Claims Per Wipe": 0,
-          "Command Name": "roam-roamer-t2",
+          "Command Name": "gemt2",
           "Chat Command": "",
           "Items": [
             {
@@ -5374,7 +5374,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 7200,
           "Max Claims Per Wipe": 0,
-          "Command Name": "roam-roamer-t1",
+          "Command Name": "gemtea",
           "Chat Command": "",
           "Items": [
             {
@@ -5642,7 +5642,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
-        "Command Name": "med",
+        "Command Name": "medical",
         "Chat Command": "",
         "Items": [
           {
