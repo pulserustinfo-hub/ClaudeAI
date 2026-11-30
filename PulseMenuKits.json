@@ -4002,6 +4002,26 @@
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
+          },
+          {
+            "Shortname": "supertea",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 7,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "attire.ninja.suit",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "wear",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
           }
         ]
       }
