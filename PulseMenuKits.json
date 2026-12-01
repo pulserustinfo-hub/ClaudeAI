@@ -3901,7 +3901,7 @@
             },
             {
               "Shortname": "supply.signal",
-              "Amount": 1,
+              "Amount": 5,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 8,
