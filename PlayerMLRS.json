@@ -1,8 +1,8 @@
 {
   "OnMount": "<color=#E3E3E3>Cannot manually fire the</color> <color=#F44350>MLRS</color>\n<color=#E3E3E3>Use a</color> <color=#F44350>{0}</color> <color=#E3E3E3>grenade</color>",
   "WipeDelay": "<color=#E3E3E3>Cannot launch</color> <color=#F44350>MLRS</color> <color=#E3E3E3>(Wipe Delay:</color> <color=#F44350>{0}</color><color=#E3E3E3>)</color>",
-  "OnLaunchWithName": "<color=#F44350>MLRS</color> <color=#E3E3E3>strike fired by</color> <color=#F44350>{0}</color>\n<color=#F44350>Incoming</color>",
+  "OnLaunchWithName": "<color=#F44350>MLRS</color> <color=#E3E3E3>strike called in by</color> <color=#F44350>{0}</color>",
   "LaunchExists": "<color=#E3E3E3>Cannot launch (Area Already Has An Active Launch)</color>",
-  "ThrownGrid": "<color=#F44350>{0}</color> <color=#E3E3E3>threw an</color> <color=#F44350>MLRS</color> <color=#E3E3E3>grenade at grid</color> <color=#F44350>{1}</color>",
+  "ThrownGrid": "<color=#F44350>{0}</color> <color=#E3E3E3>threw an</color> <color=#F44350>MLRS</color> <color=#E3E3E3>grenade</color> <color=#E3E3E3>(Grid {1})</color>",
   "TooClose": "<color=#E3E3E3>Target too close to</color> <color=#F44350>MLRS</color>\n<color=#E3E3E3>Minimum distance -</color> <color=#F44350>{0}</color><color=#E3E3E3>m</color>"
 }
