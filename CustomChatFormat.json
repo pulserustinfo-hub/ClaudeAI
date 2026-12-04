@@ -44,5 +44,7 @@
   "PmSelf": "<color=#E3E3E3>Cannot message yourself</color>",
   "PmSent": "<color=#E3E3E3>PM to</color> <color=#91F527>{0}</color><color=#E3E3E3>: {1}</color>",
   "PmTooShort": "<color=#E3E3E3>Message is empty</color>",
-  "PmUsage": "<color=#91F527>/{0} <player> <message></color> <color=#E3E3E3>- Send a private message</color>"
+  "PmUsage": "<color=#91F527>/{0} <player> <message></color> <color=#E3E3E3>- Send a private message</color>",
+  "ChatCleared": "<color=#F44350><size=20>CHAT RESET</size></color>\n<color=#E3E3E3>Chat has been cleared by staff</color>",
+  "ChatClearedReply": "<color=#E3E3E3>Chat cleared for</color> <color=#91F527>{0}</color> <color=#E3E3E3>players</color>"
 }
