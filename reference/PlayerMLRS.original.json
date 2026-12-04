@@ -1,0 +1,8 @@
+{
+  "OnMount": "You cannot manually fire the Mlrs. You must use a {0} grenade.",
+  "WipeDelay": "You cannot launch the Mlrs for {0}.",
+  "OnLaunchWithName": "Mlrs strike fired by {0}, incoming",
+  "LaunchExists": "This area already has a active launch.",
+  "ThrownGrid": "Player {0} threw an mlrs grenade at grid area {1}",
+  "TooClose": "The thrown target position is too close to Mlrs\nMinimum distance: {0}m."
+}
