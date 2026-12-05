@@ -56,7 +56,7 @@ namespace Oxide.Plugins
         private const string DefaultPlaceEffect = "assets/bundled/prefabs/fx/build/frame_place.prefab";
 
         // Layers hit when setting the centre, when looking for what a deployable stands on, and when checking a spot is free.
-        private static readonly int CentreMask = Layers.Mask.Construction | Layers.Mask.Terrain | Layers.Mask.World;
+        private static readonly int CentreMask = Layers.Mask.Construction | Layers.Mask.Deployed | Layers.Mask.Terrain | Layers.Mask.World;
         private static readonly int SupportMask = Layers.Mask.Construction | Layers.Mask.Deployed | Layers.Mask.Terrain | Layers.Mask.World;
         private static readonly int OccupiedMask = Layers.Mask.Construction | Layers.Mask.Deployed;
 
@@ -265,7 +265,7 @@ namespace Oxide.Plugins
                 { LangKeys.Disabled, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry</color>" },
                 { LangKeys.Enabled, "<color=#E3E3E3>You have</color> <color=#91F527>Enabled</color> <color=#E3E3E3>Symmetry (</color><color=#91F527>{0}</color> <color=#E3E3E3>Sided)</color>" },
                 { LangKeys.InvalidSides, "<color=#E3E3E3>Invalid sides (Use</color> <color=#91F527>{0}</color><color=#E3E3E3>)</color>" },
-                { LangKeys.NoCentre, "<color=#E3E3E3>Cannot set centre (Look At The Ground Or A Building)</color>" },
+                { LangKeys.NoCentre, "<color=#E3E3E3>Cannot set centre (Nothing In Reach Where You Are Looking)</color>" },
                 { LangKeys.NoPermission, "<color=#E3E3E3>Cannot use Symmetry (No Permission)</color>" },
                 { LangKeys.NotActive, "<color=#E3E3E3>Symmetry is not on</color>" },
                 { LangKeys.NotEnoughResources, "<color=#E3E3E3>Symmetry copies stopped (Not Enough Resources)</color>" },
@@ -278,7 +278,7 @@ namespace Oxide.Plugins
                 { LangKeys.StoppedCombatBlock, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#FFFF4F>Combat Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.StoppedRaidBlock, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#F44350>Raid Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.TooFar, "<color=#E3E3E3>No symmetry copies (Over</color> <color=#91F527>{0}</color><color=#E3E3E3>m From The Centre)</color>" },
-                { LangKeys.Usage, "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre where you are looking</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>" },
+                { LangKeys.Usage, "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre on what you are looking at</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>" },
                 { LangKeys.UsageShortcut, "<color=#91F527>/{0} -</color> <color=#E3E3E3>Switch to</color> <color=#91F527>{1}</color> <color=#E3E3E3>sided</color>" },
                 { LangKeys.VitalSides, "{0} SIDED" },
                 { LangKeys.VitalTitle, "SYMMETRY" },
@@ -561,8 +561,9 @@ namespace Oxide.Plugins
         }
 
         /// <summary>
-        /// The point the player is looking at. On a building block it snaps to the block's centre or the nearest of its sockets
-        /// (corners and edge centres), so the copies line up with the building grid exactly.
+        /// The centre is whatever the player is looking at. A building block snaps to its centre or the nearest of its sockets
+        /// (corners and edge centres), so the copies line up with the building grid exactly. Any other entity (a rug or a sign
+        /// put down to mark the middle, for example) gives its own middle, and the ground or the map gives the exact spot.
         /// </summary>
         private bool TryGetCentre(BasePlayer player, out Vector3 centre)
         {
@@ -575,10 +576,16 @@ namespace Oxide.Plugins
 
             centre = hit.point;
 
-            BuildingBlock block = hit.GetEntity() as BuildingBlock;
+            BaseEntity entity = hit.GetEntity();
+            BuildingBlock block = entity as BuildingBlock;
 
             if (block == null)
             {
+                if (entity != null)
+                {
+                    centre = entity.transform.position + entity.transform.rotation * entity.bounds.center;
+                }
+
                 return true;
             }
 

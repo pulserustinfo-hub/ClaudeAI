@@ -6,7 +6,7 @@
   "Disabled": "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry</color>",
   "Enabled": "<color=#E3E3E3>You have</color> <color=#91F527>Enabled</color> <color=#E3E3E3>Symmetry (</color><color=#91F527>{0}</color> <color=#E3E3E3>Sided)</color>",
   "InvalidSides": "<color=#E3E3E3>Invalid sides (Use</color> <color=#91F527>{0}</color><color=#E3E3E3>)</color>",
-  "NoCentre": "<color=#E3E3E3>Cannot set centre (Look At The Ground Or A Building)</color>",
+  "NoCentre": "<color=#E3E3E3>Cannot set centre (Nothing In Reach Where You Are Looking)</color>",
   "NoPermission": "<color=#E3E3E3>Cannot use Symmetry (No Permission)</color>",
   "NotActive": "<color=#E3E3E3>Symmetry is not on</color>",
   "NotEnoughResources": "<color=#E3E3E3>Symmetry copies stopped (Not Enough Resources)</color>",
@@ -19,7 +19,7 @@
   "StoppedCombatBlock": "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#FFFF4F>Combat Blocked</color><color=#E3E3E3>)</color>",
   "StoppedRaidBlock": "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#F44350>Raid Blocked</color><color=#E3E3E3>)</color>",
   "TooFar": "<color=#E3E3E3>No symmetry copies (Over</color> <color=#91F527>{0}</color><color=#E3E3E3>m From The Centre)</color>",
-  "Usage": "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre where you are looking</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>",
+  "Usage": "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre on what you are looking at</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>",
   "UsageShortcut": "<color=#91F527>/{0} -</color> <color=#E3E3E3>Switch to</color> <color=#91F527>{1}</color> <color=#E3E3E3>sided</color>",
   "VitalSides": "{0} SIDED",
   "VitalTitle": "SYMMETRY"
