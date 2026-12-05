@@ -75,6 +75,9 @@ namespace Oxide.Plugins
         private const float EntKillMatch = 0.5f;        // a piece this close to a turned position counts as the matching copy
         private static readonly int EntKillMask = Layers.Mask.Construction | Layers.Mask.Deployed | Layers.Mask.Terrain | Layers.Mask.World;
 
+        // Typed as "ent kill" in the F1 console; the server runs it as "entity.svent kill" (older builds: "ent").
+        private static readonly HashSet<string> EntCommandNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ent", "svent" };
+
         private readonly Dictionary<ulong, Session> _sessions = new Dictionary<ulong, Session>();
 
         // Deployable prefab ID -> the item that places it (what a copy costs).
@@ -155,6 +158,9 @@ namespace Oxide.Plugins
 
             [JsonProperty("Ent Kill On Command")]
             public string EntKillOnCommand = "buildenton";
+
+            [JsonProperty("Debug Ent Kill (logs each step to the server console)")]
+            public bool DebugEntKill = false;
 
             [JsonProperty("Run OnEntityBuilt For Copies (lets limit plugins count them)")]
             public bool RunBuiltHook = true;
@@ -773,20 +779,37 @@ namespace Oxide.Plugins
         // and if exactly that entity dies, the matching pieces on the other sides are removed the next frame.
         private object OnServerCommand(ConsoleSystem.Arg arg)
         {
-            if (arg?.cmd == null || arg.cmd.Name != "ent" || !string.Equals(arg.GetString(0), "kill", StringComparison.OrdinalIgnoreCase))
+            if (arg?.cmd == null)
+            {
+                return null;
+            }
+
+            if (_config.DebugEntKill && arg.cmd.Name.IndexOf("ent", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                DebugLog($"command '{arg.cmd.FullName}' args '{arg.FullString}' from {arg.Player()?.displayName ?? "server"}");
+            }
+
+            if (!EntCommandNames.Contains(arg.cmd.Name) || !string.Equals(arg.GetString(0), "kill", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }
 
             BasePlayer player = arg.Player();
 
-            if (player == null || _entKillOff.Contains(player.userID.Get()) || !_sessions.ContainsKey(player.userID.Get()))
+            if (player == null)
             {
+                return null;
+            }
+
+            if (_entKillOff.Contains(player.userID.Get()) || !_sessions.ContainsKey(player.userID.Get()))
+            {
+                DebugLog($"{player.displayName}: not mirrored (symmetry is off, or /{_config.EntKillOffCommand} is on)");
                 return null;
             }
 
             if (!Physics.Raycast(player.eyes.HeadRay(), out RaycastHit hit, EntKillReach, EntKillMask, QueryTriggerInteraction.Ignore))
             {
+                DebugLog($"{player.displayName}: not mirrored (not looking at anything within {EntKillReach}m)");
                 return null;
             }
 
@@ -795,8 +818,11 @@ namespace Oxide.Plugins
             // Only what symmetry builds: building blocks and deployables.
             if (target == null || !(target is BuildingBlock || _deployItems.ContainsKey(target.prefabID)))
             {
+                DebugLog($"{player.displayName}: not mirrored (looking at {(target == null ? "no entity" : target.ShortPrefabName)}, not a building block or deployable)");
                 return null;
             }
+
+            DebugLog($"{player.displayName}: watching {target.ShortPrefabName} at {target.transform.position}");
 
             _entKiller = player;
             _entTarget = target;
@@ -818,6 +844,7 @@ namespace Oxide.Plugins
             _entTargetKilled = true;
             _entTargetPrefab = _entTarget.prefabID;
             _entTargetPosition = _entTarget.transform.position;
+            DebugLog($"{_entTarget.ShortPrefabName} was killed");
         }
 
         private void FinishEntKill()
@@ -831,16 +858,31 @@ namespace Oxide.Plugins
             _entTarget = null;
             _entTargetKilled = false;
 
-            if (!killed || player == null || !_sessions.TryGetValue(player.userID.Get(), out Session session))
+            if (!killed)
+            {
+                DebugLog("the watched entity was not killed by the command, so nothing was mirrored");
+                return;
+            }
+
+            if (player == null || !_sessions.TryGetValue(player.userID.Get(), out Session session))
             {
                 return;
             }
 
             int removed = KillAround(session, _entTargetPrefab, _entTargetPosition);
+            DebugLog($"removed {removed} matching copies around {session.Centre} ({session.Sides} sided)");
 
             if (removed > 0)
             {
                 SendMsg(player, LangKeys.EntKillMirrored, removed);
+            }
+        }
+
+        private void DebugLog(string message)
+        {
+            if (_config.DebugEntKill)
+            {
+                Puts($"[ent kill] {message}");
             }
         }
 
