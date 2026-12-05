@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("Pulse Symmetry", "PulseRust", "1.0.0")]
+    [Info("Pulse Symmetry", "PulseRust", "1.1.0")]
     [Description("Copies building blocks and deployables around a centre point in a 2, 3, 4 or 6 sided symmetry pattern.")]
     public class PulseSymmetry : RustPlugin
     {
@@ -71,12 +71,14 @@ namespace Oxide.Plugins
         private const float BlockOverlap = 0.6f;        // a building block of the same kind whose middle is closer than this is in the way
         private const float DeployableOverlap = 0.5f;   // a deployable whose middle is closer than this is in the way
         private const float MarkerDuration = 10f;
-        private const float EntKillReach = 100f;        // how far the look check for ent kill reaches
+        private const float EntKillReach = 100f;        // how far the look check for "svent kill" reaches
         private const float EntKillMatch = 0.5f;        // a piece this close to a turned position counts as the matching copy
         private static readonly int EntKillMask = Layers.Mask.Construction | Layers.Mask.Deployed | Layers.Mask.Terrain | Layers.Mask.World;
 
-        // Typed as "ent kill" in the F1 console; the server runs it as "entity.svent kill" (older builds: "ent").
-        private static readonly HashSet<string> EntCommandNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ent", "svent" };
+        // "ent kill" typed in the F1 console reaches the server as "entid kill <net ID>" (the game picks what the admin is
+        // looking at). "svent kill" and old builds' "ent kill" are looked up from the player's eyes instead.
+        private const string EntIdCommand = "entid";
+        private static readonly HashSet<string> EntCommandNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { EntIdCommand, "ent", "svent" };
 
         private readonly Dictionary<ulong, Session> _sessions = new Dictionary<ulong, Session>();
 
@@ -91,16 +93,26 @@ namespace Oxide.Plugins
         // Players who turned ent kill mirroring off with /buildentoff (kept until the plugin reloads).
         private readonly HashSet<ulong> _entKillOff = new HashSet<ulong>();
 
-        // The ent kill being run right now: who ran it, what they are looking at, and where that was when it died.
-        private BasePlayer _entKiller;
-        private BaseEntity _entTarget;
-        private bool _entTargetKilled;
-        private uint _entTargetPrefab;
-        private Vector3 _entTargetPosition;
+        // Ent kills waiting for the next frame, to see whether the command removed the entity.
+        private readonly List<PendingKill> _pendingKills = new List<PendingKill>();
+
         private string _mainCommand = DefaultCommand;
         private bool _placingCopies;
         private bool _serverReady;
         private bool _vitalsReady;
+
+        /// <summary>
+        /// An ent kill waiting for the next frame: who ran it, and the entity it was run on as it was before the command.
+        /// </summary>
+        private class PendingKill
+        {
+            public BasePlayer Player;
+            public BaseEntity Target;
+            public ulong NetId;
+            public uint PrefabId;
+            public Vector3 Position;
+            public string Name;
+        }
 
         /// <summary>
         /// A player's active symmetry: where the centre is and how many sides the pattern has.
@@ -361,11 +373,11 @@ namespace Oxide.Plugins
         private void Init()
         {
             permission.RegisterPermission(Permissions.Use, this);
+            LoadData();
 
-            // Only listened to while somebody has symmetry on (ent kill: only while one is being run).
+            // Building: only listened to while somebody has symmetry on. Ent kill: from OnServerInitialized, if mirroring is on.
             Unsubscribe(nameof(OnEntityBuilt));
             Unsubscribe(nameof(OnServerCommand));
-            Unsubscribe(nameof(OnEntityKill));
         }
 
         private void OnServerInitialized()
@@ -383,8 +395,34 @@ namespace Oxide.Plugins
                 Unsubscribe(nameof(OnCombatBlock));
             }
 
+            // Net IDs start again with every new save, so groups from another save cannot be matched against this one.
+            string wipeId = SaveRestore.WipeId;
+
+            if (_data.WipeId != wipeId)
+            {
+                _data.Groups.Clear();
+                _data.NextGroupId = 1;
+                _data.WipeId = wipeId;
+                _groupOf.Clear();
+                _dataDirty = true;
+            }
+
+            PruneGroups();
+
+            // Always listened to, so pieces placed with symmetry are removed together even after it is turned off.
+            if (_config.MirrorEntKill)
+            {
+                Subscribe(nameof(OnServerCommand));
+            }
+
             _serverReady = true;
             ImportVitalIcon();
+        }
+
+        private void OnServerSave()
+        {
+            PruneGroups();
+            SaveData();
         }
 
         // AddChatCommand lower-cases the name and the last registration wins, so blanks and duplicates are skipped here.
@@ -503,6 +541,7 @@ namespace Oxide.Plugins
             }
 
             _sessions.Clear();
+            SaveData();
         }
 
         #endregion
@@ -775,21 +814,14 @@ namespace Oxide.Plugins
             });
         }
 
-        // "ent kill" from the F1 console. The game kills what the admin is looking at; this notes what that is,
-        // and if exactly that entity dies, the matching pieces on the other sides are removed the next frame.
+        // "ent kill" from the F1 console. This notes the entity before the command runs; if the command removed it, the pieces
+        // placed with it (or, if it was not placed with symmetry, the matching pieces on the other sides of the active pattern)
+        // are removed the next frame.
         private object OnServerCommand(ConsoleSystem.Arg arg)
         {
-            if (arg?.cmd == null)
-            {
-                return null;
-            }
+            string name = arg?.cmd?.Name;
 
-            if (_config.DebugEntKill && arg.cmd.Name.IndexOf("ent", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                DebugLog($"command '{arg.cmd.FullName}' args '{arg.FullString}' from {arg.Player()?.displayName ?? "server"}");
-            }
-
-            if (!EntCommandNames.Contains(arg.cmd.Name) || !string.Equals(arg.GetString(0), "kill", StringComparison.OrdinalIgnoreCase))
+            if (name == null || !EntCommandNames.Contains(name) || !string.Equals(Unquote(arg.GetString(0)), "kill", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }
@@ -801,82 +833,123 @@ namespace Oxide.Plugins
                 return null;
             }
 
-            if (_entKillOff.Contains(player.userID.Get()) || !_sessions.ContainsKey(player.userID.Get()))
+            DebugLog($"{player.displayName} ran '{arg.cmd.FullName} {arg.FullString}'");
+
+            if (!permission.UserHasPermission(player.UserIDString, Permissions.Use))
             {
-                DebugLog($"{player.displayName}: not mirrored (symmetry is off, or /{_config.EntKillOffCommand} is on)");
+                DebugLog($"{player.displayName}: not mirrored (no {Permissions.Use} permission)");
                 return null;
             }
 
-            if (!Physics.Raycast(player.eyes.HeadRay(), out RaycastHit hit, EntKillReach, EntKillMask, QueryTriggerInteraction.Ignore))
+            if (_entKillOff.Contains(player.userID.Get()))
             {
-                DebugLog($"{player.displayName}: not mirrored (not looking at anything within {EntKillReach}m)");
+                DebugLog($"{player.displayName}: not mirrored (/{_config.EntKillOffCommand} is on)");
                 return null;
             }
 
-            BaseEntity target = hit.GetEntity();
+            BaseEntity target = string.Equals(name, EntIdCommand, StringComparison.OrdinalIgnoreCase) ? FindByNetId(arg.GetString(1)) : FindLookedAt(player);
 
-            // Only what symmetry builds: building blocks and deployables.
-            if (target == null || !(target is BuildingBlock || _deployItems.ContainsKey(target.prefabID)))
+            if (target == null || target.IsDestroyed || target.net == null)
             {
-                DebugLog($"{player.displayName}: not mirrored (looking at {(target == null ? "no entity" : target.ShortPrefabName)}, not a building block or deployable)");
+                DebugLog($"{player.displayName}: not mirrored (no entity found)");
                 return null;
             }
 
-            DebugLog($"{player.displayName}: watching {target.ShortPrefabName} at {target.transform.position}");
+            ulong netId = target.net.ID.Value;
+            bool grouped = _groupOf.ContainsKey(netId);
 
-            _entKiller = player;
-            _entTarget = target;
-            _entTargetKilled = false;
+            if (!grouped)
+            {
+                // Only what symmetry builds: building blocks and deployables.
+                if (!(target is BuildingBlock || _deployItems.ContainsKey(target.prefabID)))
+                {
+                    DebugLog($"{player.displayName}: not mirrored ({target.ShortPrefabName} is not a building block or deployable)");
+                    return null;
+                }
 
-            Subscribe(nameof(OnEntityKill));
-            NextTick(FinishEntKill);
+                if (!_sessions.ContainsKey(player.userID.Get()))
+                {
+                    DebugLog($"{player.displayName}: not mirrored ({target.ShortPrefabName} {netId} was not placed with symmetry, and symmetry is off)");
+                    return null;
+                }
+            }
+
+            DebugLog($"{player.displayName}: watching {target.ShortPrefabName} {netId} at {target.transform.position} ({(grouped ? "placed with symmetry" : "matching by position around the centre")})");
+
+            _pendingKills.Add(new PendingKill
+            {
+                Player = player,
+                Target = target,
+                NetId = netId,
+                PrefabId = target.prefabID,
+                Position = target.transform.position,
+                Name = target.ShortPrefabName
+            });
+
+            if (_pendingKills.Count == 1)
+            {
+                NextTick(FinishEntKills);
+            }
+
             return null;
         }
 
-        private void OnEntityKill(BaseNetworkable networkable)
+        private void FinishEntKills()
         {
-            // Anything else dying in the meantime is ignored.
-            if (_entTarget == null || _entTargetKilled || !ReferenceEquals(networkable, _entTarget))
+            if (_pendingKills.Count == 0)
             {
                 return;
             }
 
-            _entTargetKilled = true;
-            _entTargetPrefab = _entTarget.prefabID;
-            _entTargetPosition = _entTarget.transform.position;
-            DebugLog($"{_entTarget.ShortPrefabName} was killed");
+            List<PendingKill> kills = new List<PendingKill>(_pendingKills);
+            _pendingKills.Clear();
+
+            foreach (PendingKill kill in kills)
+            {
+                // Still there: the command did not remove it, so nothing is mirrored.
+                if (kill.Target != null && !kill.Target.IsDestroyed)
+                {
+                    DebugLog($"{kill.Name} {kill.NetId} was not removed by the command, so nothing was mirrored");
+                    continue;
+                }
+
+                // Pieces placed together with symmetry are removed together, wherever the centre is now.
+                int removed = KillGroup(kill.NetId);
+
+                if (removed >= 0)
+                {
+                    DebugLog($"removed {removed} pieces placed with {kill.Name} {kill.NetId}");
+                }
+                else if (kill.Player != null && _sessions.TryGetValue(kill.Player.userID.Get(), out Session session))
+                {
+                    // Not placed with symmetry: the matching pieces at the turned positions around the current centre.
+                    removed = KillAround(session, kill.PrefabId, kill.Position);
+                    DebugLog($"removed {removed} matching pieces around {session.Centre} ({session.Sides} sided)");
+                }
+                else
+                {
+                    continue;
+                }
+
+                if (removed > 0 && kill.Player != null && kill.Player.IsConnected)
+                {
+                    SendMsg(kill.Player, LangKeys.EntKillMirrored, removed);
+                }
+            }
         }
 
-        private void FinishEntKill()
+        // "entid kill <net ID>": the ID can come quoted.
+        private static BaseEntity FindByNetId(string value)
         {
-            Unsubscribe(nameof(OnEntityKill));
-
-            BasePlayer player = _entKiller;
-            bool killed = _entTargetKilled;
-
-            _entKiller = null;
-            _entTarget = null;
-            _entTargetKilled = false;
-
-            if (!killed)
-            {
-                DebugLog("the watched entity was not killed by the command, so nothing was mirrored");
-                return;
-            }
-
-            if (player == null || !_sessions.TryGetValue(player.userID.Get(), out Session session))
-            {
-                return;
-            }
-
-            int removed = KillAround(session, _entTargetPrefab, _entTargetPosition);
-            DebugLog($"removed {removed} matching copies around {session.Centre} ({session.Sides} sided)");
-
-            if (removed > 0)
-            {
-                SendMsg(player, LangKeys.EntKillMirrored, removed);
-            }
+            return ulong.TryParse(Unquote(value), out ulong id) && id != 0 ? BaseNetworkable.serverEntities.Find(new NetworkableId(id)) as BaseEntity : null;
         }
+
+        private static BaseEntity FindLookedAt(BasePlayer player)
+        {
+            return Physics.Raycast(player.eyes.HeadRay(), out RaycastHit hit, EntKillReach, EntKillMask, QueryTriggerInteraction.Ignore) ? hit.GetEntity() : null;
+        }
+
+        private static string Unquote(string value) => value?.Trim().Trim('"') ?? string.Empty;
 
         private void DebugLog(string message)
         {
@@ -973,12 +1046,15 @@ namespace Oxide.Plugins
 
             Dictionary<int, int> cost = Pool.Get<Dictionary<int, int>>();
             List<string> reasons = Pool.Get<List<string>>();
+            List<BaseEntity> placed = Pool.Get<List<BaseEntity>>();
             string reasonText = null;
             int skipped = 0;
             bool outOfResources = false;
 
             try
             {
+                placed.Add(source);
+
                 if (ShouldCharge(player))
                 {
                     AddCost(cost, sourceBlock, deployItem);
@@ -1009,12 +1085,16 @@ namespace Oxide.Plugins
                     }
 
                     // Spawned first and paid for afterwards, so a copy that fails or is removed straight away costs nothing.
-                    if (!PlaceCopy(player, planner, source, sourceBlock, deployItem, copyPosition, copyRotation))
+                    BaseEntity copy = PlaceCopy(player, planner, source, sourceBlock, deployItem, copyPosition, copyRotation);
+
+                    if (copy == null)
                     {
                         skipped++;
                         AddReason(reasons, LangKeys.ReasonFailed);
                         continue;
                     }
+
+                    placed.Add(copy);
 
                     if (cost.Count > 0)
                     {
@@ -1022,12 +1102,14 @@ namespace Oxide.Plugins
                     }
                 }
 
+                RecordGroup(placed);
                 reasonText = DescribeReasons(player, reasons);
             }
             finally
             {
                 Pool.FreeUnmanaged(ref cost);
                 Pool.FreeUnmanaged(ref reasons);
+                Pool.FreeUnmanaged(ref placed);
             }
 
             if (outOfResources)
@@ -1094,13 +1176,13 @@ namespace Oxide.Plugins
             return Interface.CallHook("CanSymmetryPlace", player, source, position, rotation) == null ? null : LangKeys.ReasonPlugin;
         }
 
-        private bool PlaceCopy(BasePlayer player, Planner planner, BaseEntity source, BuildingBlock sourceBlock, ItemDefinition deployItem, Vector3 position, Quaternion rotation)
+        private BaseEntity PlaceCopy(BasePlayer player, Planner planner, BaseEntity source, BuildingBlock sourceBlock, ItemDefinition deployItem, Vector3 position, Quaternion rotation)
         {
             BaseEntity copy = GameManager.server.CreateEntity(source.PrefabName, position, rotation);
 
             if (copy == null)
             {
-                return false;
+                return null;
             }
 
             BuildingBlock block = copy as BuildingBlock;
@@ -1112,7 +1194,7 @@ namespace Oxide.Plugins
                 if (block.blockDefinition == null)
                 {
                     UnityEngine.Object.Destroy(copy.gameObject);
-                    return false;
+                    return null;
                 }
 
                 block.SetGrade(sourceBlock.grade);
@@ -1149,7 +1231,7 @@ namespace Oxide.Plugins
             // Another plugin may remove an entity as it spawns.
             if (copy == null || copy.IsDestroyed)
             {
-                return false;
+                return null;
             }
 
             if (block != null)
@@ -1206,12 +1288,12 @@ namespace Oxide.Plugins
 
                 if (copy == null || copy.IsDestroyed)
                 {
-                    return false;
+                    return null;
                 }
             }
 
             Interface.CallHook("OnSymmetryPlaced", player, source, copy);
-            return true;
+            return copy;
         }
 
         /// <summary>
@@ -1509,16 +1591,10 @@ namespace Oxide.Plugins
             if (_sessions.Count > 0)
             {
                 Subscribe(nameof(OnEntityBuilt));
-
-                if (_config.MirrorEntKill)
-                {
-                    Subscribe(nameof(OnServerCommand));
-                }
             }
             else
             {
                 Unsubscribe(nameof(OnEntityBuilt));
-                Unsubscribe(nameof(OnServerCommand));
             }
         }
 
@@ -1555,6 +1631,185 @@ namespace Oxide.Plugins
             }
 
             return null;
+        }
+
+        #endregion
+
+        #region Groups
+
+        // Pieces placed together by one symmetry placement form a group: ent kill on one removes the others. Kept by net ID
+        // in the data file, so it survives reloads and restarts (net IDs only stay the same within one save).
+        private class StoredData
+        {
+            public string WipeId;
+            public int NextGroupId = 1;
+            public Dictionary<int, List<ulong>> Groups = new Dictionary<int, List<ulong>>();
+        }
+
+        private StoredData _data = new StoredData();
+
+        // Net ID -> the group it belongs to.
+        private readonly Dictionary<ulong, int> _groupOf = new Dictionary<ulong, int>();
+        private bool _dataDirty;
+
+        private void LoadData()
+        {
+            try
+            {
+                _data = Interface.Oxide.DataFileSystem.ReadObject<StoredData>(Name);
+            }
+            catch
+            {
+                PrintWarning($"Data file {Name}.json is invalid; symmetry groups reset");
+                _data = null;
+            }
+
+            if (_data == null)
+            {
+                _data = new StoredData();
+            }
+
+            if (_data.Groups == null)
+            {
+                _data.Groups = new Dictionary<int, List<ulong>>();
+            }
+
+            RebuildGroupIndex();
+        }
+
+        private void SaveData()
+        {
+            if (!_dataDirty)
+            {
+                return;
+            }
+
+            Interface.Oxide.DataFileSystem.WriteObject(Name, _data);
+            _dataDirty = false;
+        }
+
+        private void RebuildGroupIndex()
+        {
+            _groupOf.Clear();
+
+            foreach (KeyValuePair<int, List<ulong>> group in _data.Groups)
+            {
+                if (group.Value == null)
+                {
+                    continue;
+                }
+
+                foreach (ulong id in group.Value)
+                {
+                    _groupOf[id] = group.Key;
+                }
+            }
+        }
+
+        private void RecordGroup(List<BaseEntity> placed)
+        {
+            List<ulong> ids = new List<ulong>(placed.Count);
+
+            foreach (BaseEntity entity in placed)
+            {
+                if (entity != null && !entity.IsDestroyed && entity.net != null)
+                {
+                    ids.Add(entity.net.ID.Value);
+                }
+            }
+
+            if (ids.Count < 2)
+            {
+                return;
+            }
+
+            int groupId = _data.NextGroupId++;
+            _data.Groups[groupId] = ids;
+
+            foreach (ulong id in ids)
+            {
+                _groupOf[id] = groupId;
+            }
+
+            _dataDirty = true;
+        }
+
+        /// <summary>
+        /// Removes the other pieces of the group the net ID belongs to. Returns how many were removed, or -1 when it is not in a group.
+        /// </summary>
+        private int KillGroup(ulong netId)
+        {
+            if (netId == 0 || !_groupOf.TryGetValue(netId, out int groupId) || !_data.Groups.TryGetValue(groupId, out List<ulong> ids))
+            {
+                return -1;
+            }
+
+            _data.Groups.Remove(groupId);
+            _dataDirty = true;
+
+            int removed = 0;
+
+            foreach (ulong id in ids)
+            {
+                _groupOf.Remove(id);
+
+                if (id == netId)
+                {
+                    continue;
+                }
+
+                BaseEntity entity = BaseNetworkable.serverEntities.Find(new NetworkableId(id)) as BaseEntity;
+
+                if (entity == null || entity.IsDestroyed)
+                {
+                    continue;
+                }
+
+                entity.AdminKill();
+                removed++;
+            }
+
+            return removed;
+        }
+
+        // Forgets pieces that no longer exist, and groups with fewer than two left. One lookup per remembered piece.
+        private void PruneGroups()
+        {
+            List<int> empty = Pool.Get<List<int>>();
+
+            try
+            {
+                foreach (KeyValuePair<int, List<ulong>> group in _data.Groups)
+                {
+                    if (group.Value == null)
+                    {
+                        empty.Add(group.Key);
+                        continue;
+                    }
+
+                    if (group.Value.RemoveAll(id => !(BaseNetworkable.serverEntities.Find(new NetworkableId(id)) is BaseEntity entity) || entity.IsDestroyed) > 0)
+                    {
+                        _dataDirty = true;
+                    }
+
+                    if (group.Value.Count < 2)
+                    {
+                        empty.Add(group.Key);
+                    }
+                }
+
+                foreach (int groupId in empty)
+                {
+                    _data.Groups.Remove(groupId);
+                    _dataDirty = true;
+                }
+            }
+            finally
+            {
+                Pool.FreeUnmanaged(ref empty);
+            }
+
+            RebuildGroupIndex();
         }
 
         #endregion
