@@ -27,6 +27,9 @@ namespace Oxide.Plugins
             public static readonly string CopiesSkipped = "CopiesSkipped";
             public static readonly string Disabled = "Disabled";
             public static readonly string Enabled = "Enabled";
+            public static readonly string EntKillMirrored = "EntKillMirrored";
+            public static readonly string EntKillOff = "EntKillOff";
+            public static readonly string EntKillOn = "EntKillOn";
             public static readonly string InvalidSides = "InvalidSides";
             public static readonly string NoCentre = "NoCentre";
             public static readonly string NoPermission = "NoPermission";
@@ -42,6 +45,8 @@ namespace Oxide.Plugins
             public static readonly string StoppedRaidBlock = "StoppedRaidBlock";
             public static readonly string TooFar = "TooFar";
             public static readonly string Usage = "Usage";
+            public static readonly string UsageEntKillOff = "UsageEntKillOff";
+            public static readonly string UsageEntKillOn = "UsageEntKillOn";
             public static readonly string UsageShortcut = "UsageShortcut";
             public static readonly string VitalSides = "VitalSides";
             public static readonly string VitalTitle = "VitalTitle";
@@ -66,6 +71,9 @@ namespace Oxide.Plugins
         private const float BlockOverlap = 0.6f;        // a building block of the same kind whose middle is closer than this is in the way
         private const float DeployableOverlap = 0.5f;   // a deployable whose middle is closer than this is in the way
         private const float MarkerDuration = 10f;
+        private const float EntKillReach = 100f;        // how far the look check for ent kill reaches
+        private const float EntKillMatch = 0.5f;        // a piece this close to a turned position counts as the matching copy
+        private static readonly int EntKillMask = Layers.Mask.Construction | Layers.Mask.Deployed | Layers.Mask.Terrain | Layers.Mask.World;
 
         private readonly Dictionary<ulong, Session> _sessions = new Dictionary<ulong, Session>();
 
@@ -76,6 +84,16 @@ namespace Oxide.Plugins
 
         // Pattern shortcut command (lower case) -> the number of sides it switches to.
         private readonly Dictionary<string, int> _sideCommands = new Dictionary<string, int>();
+
+        // Players who turned ent kill mirroring off with /buildentoff (kept until the plugin reloads).
+        private readonly HashSet<ulong> _entKillOff = new HashSet<ulong>();
+
+        // The ent kill being run right now: who ran it, what they are looking at, and where that was when it died.
+        private BasePlayer _entKiller;
+        private BaseEntity _entTarget;
+        private bool _entTargetKilled;
+        private uint _entTargetPrefab;
+        private Vector3 _entTargetPosition;
         private string _mainCommand = DefaultCommand;
         private bool _placingCopies;
         private bool _serverReady;
@@ -127,6 +145,16 @@ namespace Oxide.Plugins
 
             [JsonProperty("Charge For Copies")]
             public bool ChargeForCopies = true;
+
+            // An admin's ent kill also removes the matching pieces on the other sides, unless they use the off command.
+            [JsonProperty("Mirror Ent Kill")]
+            public bool MirrorEntKill = true;
+
+            [JsonProperty("Ent Kill Off Command")]
+            public string EntKillOffCommand = "buildentoff";
+
+            [JsonProperty("Ent Kill On Command")]
+            public string EntKillOnCommand = "buildenton";
 
             [JsonProperty("Run OnEntityBuilt For Copies (lets limit plugins count them)")]
             public bool RunBuiltHook = true;
@@ -232,6 +260,16 @@ namespace Oxide.Plugins
                 _config.DefaultSides = sides.Contains(6) ? 6 : sides[sides.Count - 1];
             }
 
+            if (string.IsNullOrWhiteSpace(_config.EntKillOffCommand))
+            {
+                _config.EntKillOffCommand = "buildentoff";
+            }
+
+            if (string.IsNullOrWhiteSpace(_config.EntKillOnCommand))
+            {
+                _config.EntKillOnCommand = "buildenton";
+            }
+
             if (_config.SideCommands == null)
             {
                 _config.SideCommands = new Dictionary<string, int> { ["build4"] = 4, ["build6"] = 6 };
@@ -264,6 +302,9 @@ namespace Oxide.Plugins
                 { LangKeys.CopiesSkipped, "<color=#91F527>{0}</color> <color=#E3E3E3>symmetry copies skipped ({1})</color>" },
                 { LangKeys.Disabled, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry</color>" },
                 { LangKeys.Enabled, "<color=#E3E3E3>You have</color> <color=#91F527>Enabled</color> <color=#E3E3E3>Symmetry (</color><color=#91F527>{0}</color> <color=#E3E3E3>Sided)</color>" },
+                { LangKeys.EntKillMirrored, "<color=#91F527>{0}</color> <color=#E3E3E3>symmetry copies removed</color>" },
+                { LangKeys.EntKillOff, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>symmetry ent kill</color>" },
+                { LangKeys.EntKillOn, "<color=#E3E3E3>You have</color> <color=#91F527>Enabled</color> <color=#E3E3E3>symmetry ent kill</color>" },
                 { LangKeys.InvalidSides, "<color=#E3E3E3>Invalid sides (Use</color> <color=#91F527>{0}</color><color=#E3E3E3>)</color>" },
                 { LangKeys.NoCentre, "<color=#E3E3E3>Cannot set centre (Nothing In Reach Where You Are Looking)</color>" },
                 { LangKeys.NoPermission, "<color=#E3E3E3>Cannot use Symmetry (No Permission)</color>" },
@@ -279,6 +320,8 @@ namespace Oxide.Plugins
                 { LangKeys.StoppedRaidBlock, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#F44350>Raid Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.TooFar, "<color=#E3E3E3>No symmetry copies (Over</color> <color=#91F527>{0}</color><color=#E3E3E3>m From The Centre)</color>" },
                 { LangKeys.Usage, "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre on what you are looking at</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>" },
+                { LangKeys.UsageEntKillOff, "<color=#91F527>/{0} -</color> <color=#E3E3E3>Stop ent kill removing the copies</color>" },
+                { LangKeys.UsageEntKillOn, "<color=#91F527>/{0} -</color> <color=#E3E3E3>Make ent kill remove the copies again</color>" },
                 { LangKeys.UsageShortcut, "<color=#91F527>/{0} -</color> <color=#E3E3E3>Switch to</color> <color=#91F527>{1}</color> <color=#E3E3E3>sided</color>" },
                 { LangKeys.VitalSides, "{0} SIDED" },
                 { LangKeys.VitalTitle, "SYMMETRY" },
@@ -313,8 +356,10 @@ namespace Oxide.Plugins
         {
             permission.RegisterPermission(Permissions.Use, this);
 
-            // Only listened to while somebody has symmetry on.
+            // Only listened to while somebody has symmetry on (ent kill: only while one is being run).
             Unsubscribe(nameof(OnEntityBuilt));
+            Unsubscribe(nameof(OnServerCommand));
+            Unsubscribe(nameof(OnEntityKill));
         }
 
         private void OnServerInitialized()
@@ -373,6 +418,12 @@ namespace Oxide.Plugins
                     cmd.AddChatCommand(DefaultCommand, this, nameof(CommandBuildSet));
                 }
 
+                if (_config.MirrorEntKill)
+                {
+                    RegisterCommand(registered, _config.EntKillOffCommand, nameof(CommandEntKillOff));
+                    RegisterCommand(registered, _config.EntKillOnCommand, nameof(CommandEntKillOn));
+                }
+
                 _sideCommands.Clear();
 
                 foreach (KeyValuePair<string, int> pair in _config.SideCommands)
@@ -402,6 +453,16 @@ namespace Oxide.Plugins
             finally
             {
                 Pool.FreeUnmanaged(ref registered);
+            }
+        }
+
+        private void RegisterCommand(HashSet<string> registered, string entry, string callback)
+        {
+            string command = entry.Trim().TrimStart('/');
+
+            if (command.Length > 0 && registered.Add(command.ToLowerInvariant()))
+            {
+                cmd.AddChatCommand(command, this, callback);
             }
         }
 
@@ -454,6 +515,35 @@ namespace Oxide.Plugins
             {
                 HandleBuildSet(player, sides.ToString(CultureInfo.InvariantCulture));
             }
+        }
+
+        private void CommandEntKillOff(BasePlayer player, string command, string[] args) => SetEntKill(player, false);
+
+        private void CommandEntKillOn(BasePlayer player, string command, string[] args) => SetEntKill(player, true);
+
+        private void SetEntKill(BasePlayer player, bool on)
+        {
+            if (player == null)
+            {
+                return;
+            }
+
+            if (!permission.UserHasPermission(player.UserIDString, Permissions.Use))
+            {
+                SendMsg(player, LangKeys.NoPermission);
+                return;
+            }
+
+            if (on)
+            {
+                _entKillOff.Remove(player.userID.Get());
+            }
+            else
+            {
+                _entKillOff.Add(player.userID.Get());
+            }
+
+            SendMsg(player, on ? LangKeys.EntKillOn : LangKeys.EntKillOff);
         }
 
         private void HandleBuildSet(BasePlayer player, string option)
@@ -536,7 +626,7 @@ namespace Oxide.Plugins
 
                 if (_sessions.Count == 1)
                 {
-                    Subscribe(nameof(OnEntityBuilt));
+                    UpdateSubscriptions();
                 }
             }
 
@@ -555,6 +645,12 @@ namespace Oxide.Plugins
             foreach (KeyValuePair<string, int> pair in _sideCommands)
             {
                 message += "\n" + GetMsg(LangKeys.UsageShortcut, player.UserIDString, pair.Key, pair.Value);
+            }
+
+            if (_config.MirrorEntKill)
+            {
+                message += "\n" + GetMsg(LangKeys.UsageEntKillOff, player.UserIDString, _config.EntKillOffCommand.Trim().TrimStart('/'));
+                message += "\n" + GetMsg(LangKeys.UsageEntKillOn, player.UserIDString, _config.EntKillOnCommand.Trim().TrimStart('/'));
             }
 
             player.ChatMessage(message);
@@ -671,6 +767,81 @@ namespace Oxide.Plugins
 
                 CopyAround(player, planner, session, source);
             });
+        }
+
+        // "ent kill" from the F1 console. The game kills what the admin is looking at; this notes what that is,
+        // and if exactly that entity dies, the matching pieces on the other sides are removed the next frame.
+        private object OnServerCommand(ConsoleSystem.Arg arg)
+        {
+            if (arg?.cmd == null || arg.cmd.Name != "ent" || !string.Equals(arg.GetString(0), "kill", StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            BasePlayer player = arg.Player();
+
+            if (player == null || _entKillOff.Contains(player.userID.Get()) || !_sessions.ContainsKey(player.userID.Get()))
+            {
+                return null;
+            }
+
+            if (!Physics.Raycast(player.eyes.HeadRay(), out RaycastHit hit, EntKillReach, EntKillMask, QueryTriggerInteraction.Ignore))
+            {
+                return null;
+            }
+
+            BaseEntity target = hit.GetEntity();
+
+            // Only what symmetry builds: building blocks and deployables.
+            if (target == null || !(target is BuildingBlock || _deployItems.ContainsKey(target.prefabID)))
+            {
+                return null;
+            }
+
+            _entKiller = player;
+            _entTarget = target;
+            _entTargetKilled = false;
+
+            Subscribe(nameof(OnEntityKill));
+            NextTick(FinishEntKill);
+            return null;
+        }
+
+        private void OnEntityKill(BaseNetworkable networkable)
+        {
+            // Anything else dying in the meantime is ignored.
+            if (_entTarget == null || _entTargetKilled || !ReferenceEquals(networkable, _entTarget))
+            {
+                return;
+            }
+
+            _entTargetKilled = true;
+            _entTargetPrefab = _entTarget.prefabID;
+            _entTargetPosition = _entTarget.transform.position;
+        }
+
+        private void FinishEntKill()
+        {
+            Unsubscribe(nameof(OnEntityKill));
+
+            BasePlayer player = _entKiller;
+            bool killed = _entTargetKilled;
+
+            _entKiller = null;
+            _entTarget = null;
+            _entTargetKilled = false;
+
+            if (!killed || player == null || !_sessions.TryGetValue(player.userID.Get(), out Session session))
+            {
+                return;
+            }
+
+            int removed = KillAround(session, _entTargetPrefab, _entTargetPosition);
+
+            if (removed > 0)
+            {
+                SendMsg(player, LangKeys.EntKillMirrored, removed);
+            }
         }
 
         private void OnPlayerDisconnected(BasePlayer player) => StopSession(player);
@@ -1002,6 +1173,59 @@ namespace Oxide.Plugins
         }
 
         /// <summary>
+        /// Removes the piece matching the killed one on every other side of the pattern: the same prefab, standing where the
+        /// killed piece turned around the centre would be. Returns how many were removed.
+        /// </summary>
+        private static int KillAround(Session session, uint prefabId, Vector3 position)
+        {
+            int removed = 0;
+            List<BaseEntity> nearby = Pool.Get<List<BaseEntity>>();
+
+            try
+            {
+                for (int i = 1; i < session.Sides; i++)
+                {
+                    Quaternion turn = Quaternion.Euler(0f, 360f / session.Sides * i, 0f);
+                    Vector3 target = session.Centre + turn * (position - session.Centre);
+
+                    nearby.Clear();
+                    Vis.Entities(target, EntKillMatch + 0.5f, nearby, OccupiedMask);
+
+                    BaseEntity best = null;
+                    float bestDistance = EntKillMatch;
+
+                    foreach (BaseEntity entity in nearby)
+                    {
+                        if (entity == null || entity.IsDestroyed || entity.prefabID != prefabId)
+                        {
+                            continue;
+                        }
+
+                        float distance = (entity.transform.position - target).magnitude;
+
+                        if (distance <= bestDistance)
+                        {
+                            best = entity;
+                            bestDistance = distance;
+                        }
+                    }
+
+                    if (best != null)
+                    {
+                        best.AdminKill();
+                        removed++;
+                    }
+                }
+            }
+            finally
+            {
+                Pool.FreeUnmanaged(ref nearby);
+            }
+
+            return removed;
+        }
+
+        /// <summary>
         /// True if the spot is already taken: a building block of the same kind in the same place (a wall and a doorway are
         /// both walls, for example), or any deployable standing there. Middles are compared rather than pivots, so two
         /// triangles that share an edge are not mistaken for each other.
@@ -1234,7 +1458,25 @@ namespace Oxide.Plugins
 
             if (_sessions.Count == 0)
             {
+                UpdateSubscriptions();
+            }
+        }
+
+        private void UpdateSubscriptions()
+        {
+            if (_sessions.Count > 0)
+            {
+                Subscribe(nameof(OnEntityBuilt));
+
+                if (_config.MirrorEntKill)
+                {
+                    Subscribe(nameof(OnServerCommand));
+                }
+            }
+            else
+            {
                 Unsubscribe(nameof(OnEntityBuilt));
+                Unsubscribe(nameof(OnServerCommand));
             }
         }
 
