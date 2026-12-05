@@ -32,11 +32,17 @@ namespace Oxide.Plugins
             public static readonly string NoPermission = "NoPermission";
             public static readonly string NotActive = "NotActive";
             public static readonly string NotEnoughResources = "NotEnoughResources";
+            public static readonly string ReasonFailed = "ReasonFailed";
+            public static readonly string ReasonOccupied = "ReasonOccupied";
+            public static readonly string ReasonPlugin = "ReasonPlugin";
+            public static readonly string ReasonPrivilege = "ReasonPrivilege";
+            public static readonly string ReasonSupport = "ReasonSupport";
             public static readonly string SidesChanged = "SidesChanged";
             public static readonly string StoppedCombatBlock = "StoppedCombatBlock";
             public static readonly string StoppedRaidBlock = "StoppedRaidBlock";
             public static readonly string TooFar = "TooFar";
             public static readonly string Usage = "Usage";
+            public static readonly string UsageShortcut = "UsageShortcut";
             public static readonly string VitalSides = "VitalSides";
             public static readonly string VitalTitle = "VitalTitle";
         }
@@ -67,6 +73,9 @@ namespace Oxide.Plugins
         private readonly Dictionary<uint, ItemDefinition> _deployItems = new Dictionary<uint, ItemDefinition>();
 
         private HashSet<string> _excluded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // Pattern shortcut command (lower case) -> the number of sides it switches to.
+        private readonly Dictionary<string, int> _sideCommands = new Dictionary<string, int>();
         private string _mainCommand = DefaultCommand;
         private bool _placingCopies;
         private bool _serverReady;
@@ -93,6 +102,10 @@ namespace Oxide.Plugins
             // The first entry is the main command and any others are aliases. Blanks and duplicates are ignored.
             [JsonProperty("Commands", ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public List<string> Commands = new List<string> { DefaultCommand };
+
+            // Shortcuts that switch straight to a pattern, e.g. /build4. When symmetry is off they also set the centre.
+            [JsonProperty("Pattern Commands (command: sides)", ObjectCreationHandling = ObjectCreationHandling.Replace)]
+            public Dictionary<string, int> SideCommands = new Dictionary<string, int> { ["build4"] = 4, ["build6"] = 6 };
 
             [JsonProperty("Allowed Sides", ObjectCreationHandling = ObjectCreationHandling.Replace)]
             public List<int> AllowedSides = new List<int> { 2, 3, 4, 6 };
@@ -219,6 +232,11 @@ namespace Oxide.Plugins
                 _config.DefaultSides = sides.Contains(6) ? 6 : sides[sides.Count - 1];
             }
 
+            if (_config.SideCommands == null)
+            {
+                _config.SideCommands = new Dictionary<string, int> { ["build4"] = 4, ["build6"] = 6 };
+            }
+
             if (_config.ExcludedPrefabs == null)
             {
                 _config.ExcludedPrefabs = new List<string>();
@@ -243,7 +261,7 @@ namespace Oxide.Plugins
                 { LangKeys.BlockedCombat, "<color=#E3E3E3>Cannot use Symmetry (</color><color=#FFFF4F>Combat Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.BlockedRaid, "<color=#E3E3E3>Cannot use Symmetry (</color><color=#F44350>Raid Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.CentreMoved, "<color=#E3E3E3>Symmetry centre moved (</color><color=#91F527>{0}</color> <color=#E3E3E3>Sided)</color>" },
-                { LangKeys.CopiesSkipped, "<color=#91F527>{0}</color> <color=#E3E3E3>symmetry copies skipped (Blocked Or No Room)</color>" },
+                { LangKeys.CopiesSkipped, "<color=#91F527>{0}</color> <color=#E3E3E3>symmetry copies skipped ({1})</color>" },
                 { LangKeys.Disabled, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry</color>" },
                 { LangKeys.Enabled, "<color=#E3E3E3>You have</color> <color=#91F527>Enabled</color> <color=#E3E3E3>Symmetry (</color><color=#91F527>{0}</color> <color=#E3E3E3>Sided)</color>" },
                 { LangKeys.InvalidSides, "<color=#E3E3E3>Invalid sides (Use</color> <color=#91F527>{0}</color><color=#E3E3E3>)</color>" },
@@ -251,11 +269,17 @@ namespace Oxide.Plugins
                 { LangKeys.NoPermission, "<color=#E3E3E3>Cannot use Symmetry (No Permission)</color>" },
                 { LangKeys.NotActive, "<color=#E3E3E3>Symmetry is not on</color>" },
                 { LangKeys.NotEnoughResources, "<color=#E3E3E3>Symmetry copies stopped (Not Enough Resources)</color>" },
+                { LangKeys.ReasonFailed, "Removed While Placing" },
+                { LangKeys.ReasonOccupied, "Spot Already Taken" },
+                { LangKeys.ReasonPlugin, "Blocked By Another Plugin" },
+                { LangKeys.ReasonPrivilege, "No Building Privilege" },
+                { LangKeys.ReasonSupport, "Nothing Underneath" },
                 { LangKeys.SidesChanged, "<color=#E3E3E3>Symmetry changed to</color> <color=#91F527>{0}</color> <color=#E3E3E3>Sided</color>" },
                 { LangKeys.StoppedCombatBlock, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#FFFF4F>Combat Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.StoppedRaidBlock, "<color=#E3E3E3>You have</color> <color=#F44350>Disabled</color> <color=#E3E3E3>Symmetry (</color><color=#F44350>Raid Blocked</color><color=#E3E3E3>)</color>" },
                 { LangKeys.TooFar, "<color=#E3E3E3>No symmetry copies (Over</color> <color=#91F527>{0}</color><color=#E3E3E3>m From The Centre)</color>" },
                 { LangKeys.Usage, "<color=#91F527><size=16>SYMMETRY</size></color>\n\n<color=#91F527>/{0} -</color> <color=#E3E3E3>Set the centre where you are looking</color>\n<color=#91F527>/{0} <sides> -</color> <color=#E3E3E3>Change the sides (</color><color=#91F527>{1}</color><color=#E3E3E3>)</color>\n<color=#91F527>/{0} off -</color> <color=#E3E3E3>Turn symmetry off</color>" },
+                { LangKeys.UsageShortcut, "<color=#91F527>/{0} -</color> <color=#E3E3E3>Switch to</color> <color=#91F527>{1}</color> <color=#E3E3E3>sided</color>" },
                 { LangKeys.VitalSides, "{0} SIDED" },
                 { LangKeys.VitalTitle, "SYMMETRY" },
             }, this);
@@ -345,7 +369,34 @@ namespace Oxide.Plugins
                 if (registered.Count == 0)
                 {
                     _mainCommand = DefaultCommand;
+                    registered.Add(DefaultCommand);
                     cmd.AddChatCommand(DefaultCommand, this, nameof(CommandBuildSet));
+                }
+
+                _sideCommands.Clear();
+
+                foreach (KeyValuePair<string, int> pair in _config.SideCommands)
+                {
+                    if (string.IsNullOrWhiteSpace(pair.Key))
+                    {
+                        continue;
+                    }
+
+                    string command = pair.Key.Trim().TrimStart('/');
+
+                    if (!_config.AllowedSides.Contains(pair.Value))
+                    {
+                        PrintWarning($"Skipping the pattern command '{command}': {pair.Value} is not one of the Allowed Sides");
+                        continue;
+                    }
+
+                    if (command.Length == 0 || !registered.Add(command.ToLowerInvariant()))
+                    {
+                        continue;
+                    }
+
+                    _sideCommands[command.ToLowerInvariant()] = pair.Value;
+                    cmd.AddChatCommand(command, this, nameof(CommandSides));
                 }
             }
             finally
@@ -393,6 +444,20 @@ namespace Oxide.Plugins
 
         private void CommandBuildSet(BasePlayer player, string command, string[] args)
         {
+            HandleBuildSet(player, args != null && args.Length > 0 ? args[0].Trim().ToLowerInvariant() : string.Empty);
+        }
+
+        // /build4, /build6 and any other pattern shortcuts: the same as /buildset 4, /buildset 6.
+        private void CommandSides(BasePlayer player, string command, string[] args)
+        {
+            if (command != null && _sideCommands.TryGetValue(command.Trim().TrimStart('/').ToLowerInvariant(), out int sides))
+            {
+                HandleBuildSet(player, sides.ToString(CultureInfo.InvariantCulture));
+            }
+        }
+
+        private void HandleBuildSet(BasePlayer player, string option)
+        {
             if (player == null)
             {
                 return;
@@ -406,8 +471,6 @@ namespace Oxide.Plugins
 
             ulong userId = player.userID.Get();
             _sessions.TryGetValue(userId, out Session session);
-
-            string option = args != null && args.Length > 0 ? args[0].Trim().ToLowerInvariant() : string.Empty;
 
             switch (option)
             {
@@ -425,7 +488,7 @@ namespace Oxide.Plugins
 
                 case "help":
                 case "?":
-                    SendMsg(player, LangKeys.Usage, _mainCommand, string.Join(", ", _config.AllowedSides));
+                    SendUsage(player);
                     return;
             }
 
@@ -483,6 +546,18 @@ namespace Oxide.Plugins
             UpdateVital(player, session);
             ShowMarker(player, session);
             SendMsg(player, moved ? LangKeys.CentreMoved : LangKeys.Enabled, sides);
+        }
+
+        private void SendUsage(BasePlayer player)
+        {
+            string message = GetMsg(LangKeys.Usage, player.UserIDString, _mainCommand, string.Join(", ", _config.AllowedSides));
+
+            foreach (KeyValuePair<string, int> pair in _sideCommands)
+            {
+                message += "\n" + GetMsg(LangKeys.UsageShortcut, player.UserIDString, pair.Key, pair.Value);
+            }
+
+            player.ChatMessage(message);
         }
 
         /// <summary>
@@ -677,6 +752,8 @@ namespace Oxide.Plugins
             }
 
             Dictionary<int, int> cost = Pool.Get<Dictionary<int, int>>();
+            List<string> reasons = Pool.Get<List<string>>();
+            string reasonText = null;
             int skipped = 0;
             bool outOfResources = false;
 
@@ -696,9 +773,12 @@ namespace Oxide.Plugins
                     Vector3 copyPosition = centre + turn * (position - centre);
                     Quaternion copyRotation = turn * rotation;
 
-                    if (!CanPlaceCopy(player, source, sourceBlock, copyPosition, copyRotation, sourceSupport, sourceTerrainGap))
+                    string problem = GetCopyProblem(player, source, sourceBlock, copyPosition, copyRotation, sourceSupport, sourceTerrainGap);
+
+                    if (problem != null)
                     {
                         skipped++;
+                        AddReason(reasons, problem);
                         continue;
                     }
 
@@ -712,6 +792,7 @@ namespace Oxide.Plugins
                     if (!PlaceCopy(player, planner, source, sourceBlock, deployItem, copyPosition, copyRotation))
                     {
                         skipped++;
+                        AddReason(reasons, LangKeys.ReasonFailed);
                         continue;
                     }
 
@@ -720,10 +801,13 @@ namespace Oxide.Plugins
                         Pay(player, cost);
                     }
                 }
+
+                reasonText = DescribeReasons(player, reasons);
             }
             finally
             {
                 Pool.FreeUnmanaged(ref cost);
+                Pool.FreeUnmanaged(ref reasons);
             }
 
             if (outOfResources)
@@ -732,21 +816,44 @@ namespace Oxide.Plugins
             }
             else if (skipped > 0)
             {
-                SendMsg(player, LangKeys.CopiesSkipped, skipped);
+                SendMsg(player, LangKeys.CopiesSkipped, skipped, reasonText);
             }
         }
 
-        private bool CanPlaceCopy(BasePlayer player, BaseEntity source, BuildingBlock sourceBlock, Vector3 position, Quaternion rotation, float sourceSupport, float sourceTerrainGap)
+        private static void AddReason(List<string> reasons, string key)
+        {
+            if (!reasons.Contains(key))
+            {
+                reasons.Add(key);
+            }
+        }
+
+        private string DescribeReasons(BasePlayer player, List<string> reasons)
+        {
+            List<string> text = new List<string>(reasons.Count);
+
+            foreach (string key in reasons)
+            {
+                text.Add(GetMsg(key, player.UserIDString));
+            }
+
+            return string.Join(", ", text);
+        }
+
+        /// <summary>
+        /// Why a copy cannot go at this spot (a lang key for the reason), or null when it can.
+        /// </summary>
+        private string GetCopyProblem(BasePlayer player, BaseEntity source, BuildingBlock sourceBlock, Vector3 position, Quaternion rotation, float sourceSupport, float sourceTerrainGap)
         {
             // Building privilege where the copy will stand: the same rule as placing it by hand.
             if (player.IsBuildingBlocked(position, rotation, source.bounds))
             {
-                return false;
+                return LangKeys.ReasonPrivilege;
             }
 
             if (IsOccupied(source, sourceBlock != null, position, rotation))
             {
-                return false;
+                return LangKeys.ReasonOccupied;
             }
 
             if (sourceBlock != null)
@@ -754,17 +861,17 @@ namespace Oxide.Plugins
                 // Foundations never lose stability, so a copy must not end up floating higher than the original.
                 if (IsFoundation(sourceBlock) && TerrainGap(position) > sourceTerrainGap + FoundationTolerance)
                 {
-                    return false;
+                    return LangKeys.ReasonSupport;
                 }
             }
             else if (sourceSupport < SupportProbe && SupportDistance(position, null) > sourceSupport + SupportTolerance)
             {
                 // A deployable needs something under it, no further down than under the original.
-                return false;
+                return LangKeys.ReasonSupport;
             }
 
             // Other plugins can refuse a copy: return any non-null value.
-            return Interface.CallHook("CanSymmetryPlace", player, source, position, rotation) == null;
+            return Interface.CallHook("CanSymmetryPlace", player, source, position, rotation) == null ? null : LangKeys.ReasonPlugin;
         }
 
         private bool PlaceCopy(BasePlayer player, Planner planner, BaseEntity source, BuildingBlock sourceBlock, ItemDefinition deployItem, Vector3 position, Quaternion rotation)
