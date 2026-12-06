@@ -102,7 +102,7 @@
             },
             {
               "Shortname": "metal.refined",
-              "Amount": 10000,
+              "Amount": 15000,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 1,
@@ -186,6 +186,16 @@
               "Skin Id": 0,
               "Container": "main",
               "Slot": 9,
+              "Blueprint": false,
+              "Attachments": [],
+              "Contents": []
+            },
+            {
+              "Shortname": "scrap",
+              "Amount": 20000,
+              "Skin Id": 0,
+              "Container": "main",
+              "Slot": 10,
               "Blueprint": false,
               "Attachments": [],
               "Contents": []
@@ -672,7 +682,7 @@
           "Items": [
             {
               "Shortname": "scrap",
-              "Amount": 25000,
+              "Amount": 15000,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 0,
@@ -939,7 +949,7 @@
             },
             {
               "Shortname": "metal.refined",
-              "Amount": 7500,
+              "Amount": 10000,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 1,
@@ -1023,6 +1033,16 @@
               "Skin Id": 0,
               "Container": "main",
               "Slot": 9,
+              "Blueprint": false,
+              "Attachments": [],
+              "Contents": []
+            },
+            {
+              "Shortname": "scrap",
+              "Amount": 15000,
+              "Skin Id": 0,
+              "Container": "main",
+              "Slot": 10,
               "Blueprint": false,
               "Attachments": [],
               "Contents": []
@@ -1334,7 +1354,7 @@
           "Items": [
             {
               "Shortname": "scrap",
-              "Amount": 15000,
+              "Amount": 10000,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 0,
@@ -1581,7 +1601,7 @@
           "Items": [
             {
               "Shortname": "scrap",
-              "Amount": 10000,
+              "Amount": 20000,
               "Skin Id": 0,
               "Container": "main",
               "Slot": 0,
@@ -1680,21 +1700,11 @@
               "Contents": []
             },
             {
-              "Shortname": "scrap",
-              "Amount": 10000,
-              "Skin Id": 0,
-              "Container": "main",
-              "Slot": 10,
-              "Blueprint": false,
-              "Attachments": [],
-              "Contents": []
-            },
-            {
               "Shortname": "supply.signal",
               "Amount": 1,
               "Skin Id": 0,
               "Container": "main",
-              "Slot": 11,
+              "Slot": 10,
               "Blueprint": false,
               "Attachments": [],
               "Contents": []
@@ -3551,27 +3561,27 @@
                   "Contents": []
                 },
                 {
-                  "Shortname": "lmg.m249",
+                  "Shortname": "rifle.l96",
                   "Amount": 1,
                   "Skin Id": 0,
                   "Container": "main",
                   "Slot": 15,
                   "Blueprint": false,
                   "Attachments": [
-                    "weapon.mod.holosight",
+                    "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
                   ],
                   "Contents": []
                 },
                 {
-                  "Shortname": "lmg.m249",
+                  "Shortname": "rifle.l96",
                   "Amount": 1,
                   "Skin Id": 0,
                   "Container": "main",
                   "Slot": 16,
                   "Blueprint": false,
                   "Attachments": [
-                    "weapon.mod.holosight",
+                    "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
                   ],
                   "Contents": []
@@ -3616,37 +3626,11 @@
                   "Contents": []
                 },
                 {
-                  "Shortname": "rifle.l96",
-                  "Amount": 1,
-                  "Skin Id": 0,
-                  "Container": "main",
-                  "Slot": 20,
-                  "Blueprint": false,
-                  "Attachments": [
-                    "weapon.mod.8x.scope",
-                    "weapon.mod.lasersight"
-                  ],
-                  "Contents": []
-                },
-                {
-                  "Shortname": "rifle.l96",
-                  "Amount": 1,
-                  "Skin Id": 0,
-                  "Container": "main",
-                  "Slot": 21,
-                  "Blueprint": false,
-                  "Attachments": [
-                    "weapon.mod.8x.scope",
-                    "weapon.mod.lasersight"
-                  ],
-                  "Contents": []
-                },
-                {
                   "Shortname": "military flamethrower",
                   "Amount": 1,
                   "Skin Id": 0,
                   "Container": "main",
-                  "Slot": 22,
+                  "Slot": 20,
                   "Blueprint": false,
                   "Attachments": [],
                   "Contents": []
@@ -3656,7 +3640,7 @@
                   "Amount": 1,
                   "Skin Id": 0,
                   "Container": "main",
-                  "Slot": 23,
+                  "Slot": 21,
                   "Blueprint": false,
                   "Attachments": [],
                   "Contents": []
@@ -3927,14 +3911,38 @@
         "Button Colour": "#ADF80A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
-        "Cooldown [sec]": 14400,
+        "Cooldown [sec]": 5400,
         "Max Claims Per Wipe": 0,
         "Command Name": "bunker",
         "Chat Command": "",
         "Items": [
           {
+            "Shortname": "rifle.semiauto",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [
+              "weapon.mod.holosight",
+              "weapon.mod.lasersight",
+              "weapon.mod.extendedmags"
+            ],
+            "Contents": []
+          },
+          {
+            "Shortname": "syringe.medical",
+            "Amount": 10,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 1,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
             "Shortname": "lowgradefuel",
-            "Amount": 1000,
+            "Amount": 500,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 0,
@@ -3944,7 +3952,7 @@
           },
           {
             "Shortname": "metal.refined",
-            "Amount": 2000,
+            "Amount": 1000,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 1,
@@ -3954,7 +3962,7 @@
           },
           {
             "Shortname": "wood",
-            "Amount": 150000,
+            "Amount": 75000,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 2,
@@ -3964,7 +3972,7 @@
           },
           {
             "Shortname": "stones",
-            "Amount": 200000,
+            "Amount": 100000,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 3,
@@ -3974,7 +3982,7 @@
           },
           {
             "Shortname": "metal.fragments",
-            "Amount": 100000,
+            "Amount": 50000,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 4,
@@ -4021,6 +4029,16 @@
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
+          },
+          {
+            "Shortname": "ammo.rifle",
+            "Amount": 200,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 8,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
           }
         ]
       }
@@ -4037,11 +4055,35 @@
         "Button Colour": "#F8CC0A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
-        "Cooldown [sec]": 14400,
+        "Cooldown [sec]": 7200,
         "Max Claims Per Wipe": 0,
         "Command Name": "engineer",
         "Chat Command": "",
         "Items": [
+          {
+            "Shortname": "smg.mp5",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [
+              "weapon.mod.holosight",
+              "weapon.mod.lasersight",
+              "weapon.mod.extendedmags"
+            ],
+            "Contents": []
+          },
+          {
+            "Shortname": "syringe.medical",
+            "Amount": 10,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 1,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
           {
             "Shortname": "pants",
             "Amount": 1,
@@ -4241,6 +4283,16 @@
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
+          },
+          {
+            "Shortname": "ammo.pistol",
+            "Amount": 200,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 12,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
           }
         ]
       }
@@ -4257,11 +4309,35 @@
         "Button Colour": "#F8810A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
-        "Cooldown [sec]": 7200,
+        "Cooldown [sec]": 5400,
         "Max Claims Per Wipe": 0,
         "Command Name": "scavenger",
         "Chat Command": "",
         "Items": [
+          {
+            "Shortname": "smg.mp5",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 0,
+            "Blueprint": false,
+            "Attachments": [
+              "weapon.mod.holosight",
+              "weapon.mod.lasersight",
+              "weapon.mod.extendedmags"
+            ],
+            "Contents": []
+          },
+          {
+            "Shortname": "syringe.medical",
+            "Amount": 10,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 1,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
           {
             "Shortname": "gears",
             "Amount": 150,
@@ -4421,6 +4497,16 @@
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
+          },
+          {
+            "Shortname": "ammo.pistol",
+            "Amount": 200,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 14,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
           }
         ]
       }
@@ -4437,7 +4523,7 @@
         "Button Colour": "#F83A0A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
-        "Cooldown [sec]": 3600,
+        "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
         "Command Name": "mercenary",
         "Chat Command": "",
@@ -4491,8 +4577,8 @@
             "Contents": []
           },
           {
-            "Shortname": "healingtea.pure",
-            "Amount": 10,
+            "Shortname": "maxhealthtea.pure",
+            "Amount": 1,
             "Skin Id": 0,
             "Container": "belt",
             "Slot": 4,
@@ -4592,7 +4678,7 @@
           },
           {
             "Shortname": "ammo.rifle",
-            "Amount": 1000,
+            "Amount": 200,
             "Skin Id": 0,
             "Container": "main",
             "Slot": 0,
@@ -4615,7 +4701,7 @@
         "Button Colour": "#C80A0A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
-        "Cooldown [sec]": 21600,
+        "Cooldown [sec]": 18000,
         "Max Claims Per Wipe": 0,
         "Command Name": "militia",
         "Chat Command": "",
@@ -5629,20 +5715,20 @@
     },
     {
       "Id": "medical",
-      "Name": "MEDICAL",
+      "Name": "MEDIC",
       "Subtitle": "YOU THAT DOWN BAD",
       "Permission": "",
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
         "Id": "medical",
-        "Name": "MEDICAL",
+        "Name": "MEDIC",
         "Button Colour": "#8A8A8A",
         "Icon Image": "",
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
-        "Command Name": "medical",
+        "Command Name": "medic",
         "Chat Command": "",
         "Items": [
           {
@@ -6004,8 +6090,8 @@
     {
       "Id": "ak",
       "Permission": "pulsemenu.command.ak",
-      "Currency": "Gems",
-      "Price": 0,
+      "Currency": "RP",
+      "Price": 250,
       "Kit": {
         "Id": "ak",
         "Name": "AK",
