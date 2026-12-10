@@ -22,5 +22,11 @@
   "Discord_Duration_Seconds": "{0}s",
   "UI_LiveEvent": "LIVE EVENT",
   "UI_Teams": "TEAMS",
-  "UI_Players": "PLAYERS"
+  "UI_Players": "PLAYERS",
+  "Event_FirstArrival": "<color=#FBFF94><size=20>EXCAV EVENT</size></color>\n<color=#FBFF94>{1}</color> <color=#E3E3E3>was the first to arrive at Excav!</color>",
+  "Event_FirstArrival_Clan": "<color=#FBFF94><size=20>EXCAV EVENT</size></color>\n<color=#E3E3E3>Team</color> <color=#FBFF94>{1}</color> <color=#E3E3E3>was the first to arrive at Excav!</color>",
+  "Event_FirstArrival_Multiple": "<color=#FBFF94><size=20>EXCAV EVENT</size></color>\n<color=#FBFF94>{1}</color> <color=#E3E3E3>were the first to arrive at Excav!</color>",
+  "Event_FirstArrival_ClanEntry": "Team {0}",
+  "List_Separator": ", ",
+  "List_LastSeparator": " and "
 }

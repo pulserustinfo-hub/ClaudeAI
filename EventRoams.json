@@ -34,5 +34,9 @@
   "UI_CrateUnlocked": "CRATE UNLOCKED",
   "UI_CrateUnlocksIn": "CRATE UNLOCKS IN {0}",
   "Event_Winner_Clan_WithKills": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>Team</color> <color=#F44350>{1}</color> <color=#E3E3E3>won Roams!</color>\n<color=#E3E3E3>K/</color> <color=#F44350>{2}</color> <color=#E3E3E3>D/</color> <color=#F44350>{3}</color>",
-  "Event_TeleportBlocked": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>Teleport canceled</color>"
+  "Event_TeleportBlocked": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>Teleport canceled</color>",
+  "Event_Shop_Blocked": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>You cannot use the</color> <color=#F44350>Shop</color> <color=#E3E3E3>on the Roams island</color>",
+  "Event_Menu_Closed": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>Your</color> <color=#F44350>Menu</color> <color=#E3E3E3>was closed as you entered the Roams island</color>",
+  "Event_RoamsT_NoTeammate": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#F44350>/roamst</color> <color=#E3E3E3>needs a teammate alive in the arena</color>\n<color=#E3E3E3>Use</color> <color=#F44350>/roams</color> <color=#E3E3E3>to join at a random spot</color>",
+  "Event_Kit_Blocked": "<color=#F44350><size=20>ROAMS EVENT</size></color>\n<color=#E3E3E3>This</color> <color=#F44350>Kit</color> <color=#E3E3E3>cannot be claimed during the event</color>"
 }

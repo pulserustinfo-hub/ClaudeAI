@@ -25,5 +25,6 @@
   "Seconds": "s",
   "UI_LiveEvent": "LIVE EVENT",
   "UI_Teams": "TEAMS",
-  "UI_Players": "PLAYERS"
+  "UI_Players": "PLAYERS",
+  "Node_Spawned_Chat": "<color=#91F527><size=20>NODE EVENT</size></color>\n<color=#91F527>{1}</color> <color=#E3E3E3>has spawned in grid</color> <color=#91F527>{2}</color>\n<color=#91F527>{3}</color> <color=#E3E3E3>to farm it</color>"
 }
