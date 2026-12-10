@@ -23,12 +23,19 @@
   "Time_Hours": "{0}{1}",
   "Time_Minutes": "{0}{1}",
   "Time_Seconds": "{0}{1}",
-  "NoPermission": "You do not have permission to do that.",
+  "NoPermission": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>You do not have</color> <color=#F194FF>Permission</color> <color=#E3E3E3>to do that</color>",
   "DeliveryPointAdded": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>Added delivery point to monument</color>",
   "ConfigBroken": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>The config file could not be read, so this change was not saved. Fix the file and reload the plugin.</color>",
-  "DeliveryPointNoMonument": "No monument was found here.",
-  "DeliveryPointTooFar": "You are too far from that monument to add a delivery point.",
+  "DeliveryPointNoMonument": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>No</color> <color=#F194FF>Monument</color> <color=#E3E3E3>found here</color>",
+  "DeliveryPointTooFar": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>You are too far from the</color> <color=#F194FF>Monument</color> <color=#E3E3E3>to add a delivery point</color>",
   "WebhookSent": "Sent discord webhook!",
   "Event_BuildingAuth_Restricted": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>You cannot be inside an authorized building while carrying the flag</color>",
-  "Event_Build_Blocked": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>You cannot</color> <color=#F194FF>Build</color> <color=#E3E3E3>while carrying the flag</color>"
+  "Event_Build_Blocked": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>You cannot</color> <color=#F194FF>Build</color> <color=#E3E3E3>while carrying the flag</color>",
+  "Event_Started_Chat": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#E3E3E3>CTF has started. Flag is located in grid</color> <color=#F194FF>{1}</color>",
+  "CheckpointDiag_Header": "<color=#F194FF><size=20>CTF EVENT</size></color>\n<color=#F194FF>{1}</color> <color=#E3E3E3>has</color> <color=#F194FF>{2}</color> <color=#E3E3E3>delivery points</color>",
+  "CheckpointDiag_Point": "<color=#F194FF>#{0}</color> <color=#E3E3E3>Local</color> <color=#F194FF>{1}</color> <color=#E3E3E3>World</color> <color=#F194FF>{2}</color> <color=#E3E3E3>Heightmap</color> <color=#F194FF>{3}</color> <color=#E3E3E3>Old</color> <color=#F194FF>{4}</color> <color=#E3E3E3>New</color> <color=#F194FF>{5}</color>",
+  "CheckpointDiag_NoGround": "<color=#F44350>No ground within {0}m</color>",
+  "CheckpointDiag_Here": "<color=#E3E3E3>Route check here</color> <color=#F194FF>{0}</color> <color=#E3E3E3>hit</color> <color=#F194FF>{1}</color> <color=#E3E3E3>at y</color> <color=#F194FF>{2}</color>",
+  "CheckpointDiag_Accepted": "<color=#91F527>Accepted</color>",
+  "CheckpointDiag_Rejected": "<color=#F44350>Rejected</color>"
 }

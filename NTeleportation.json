@@ -86,11 +86,13 @@
   "TeleportRequestExpiredReceiver": "<color=#E3E3E3>The teleport request from</color> <color=#91F527>{0}</color> <color=#E3E3E3>has expired!</color>",
   "TeleportRequestTeleporting": "<color=#91F527>{0}</color> <color=#E3E3E3>will teleport to you in</color> <color=#91F527>{1}</color> <color=#E3E3E3>seconds...</color>",
   "TeleportRequestUsage": "<color=#E3E3E3>Usage: /tpr <player></color>",
-  "AdminColliderCheckNone": "No colliders found!",
-  "MultipleClanPlayersFound": "Multiple players found for clan tag {3} ({1}/{2}): {0}",
-  "TeleportFailureHomeRaidBlocked": "The location is raid blocked!",
-  "TeleportFailureMonumentBuildingBlock": "The location is building blocked!",
-  "TeleportFailureMonumentRaidBlocked": "The location is raid blocked!",
-  "TeleportFailureTPRRaidBlocked": "The location is raid blocked!",
-  "TeleportUsage": "Usage: /tp <player> or /tp <player> <target player>"
+  "AdminColliderCheckNone": "<color=#E3E3E3>No colliders found!</color>",
+  "MultipleClanPlayersFound": "<color=#E3E3E3>Multiple players found in clan</color> <color=#91F527>{3}</color> <color=#E3E3E3>(</color><color=#91F527>{1}</color><color=#E3E3E3>/</color><color=#91F527>{2}</color><color=#E3E3E3>):</color> <color=#91F527>{0}</color>",
+  "TeleportFailureHomeRaidBlocked": "<color=#E3E3E3>The location is raid blocked!</color>",
+  "TeleportFailureMonumentBuildingBlock": "<color=#E3E3E3>The location is building blocked!</color>",
+  "TeleportFailureMonumentRaidBlocked": "<color=#E3E3E3>The location is raid blocked!</color>",
+  "TeleportFailureTPRRaidBlocked": "<color=#E3E3E3>The location is raid blocked!</color>",
+  "TeleportUsage": "<color=#E3E3E3>Usage: /tp <player> or /tp <player> <target player></color>",
+  "ClanHomeSetClan": "<color=#91F527>{0}</color> <color=#E3E3E3>has set the</color> <color=#91F527>Clan Home</color> <color=#E3E3E3>at</color> <color=#91F527>{1}</color>",
+  "HomeAlreadyExists": "<color=#E3E3E3>Your home</color> <color=#91F527>{0}</color> <color=#E3E3E3>already exists, delete it first with /delhome</color> <color=#91F527>{0}</color>"
 }

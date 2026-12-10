@@ -1,7 +1,5 @@
 {
   "NoPermission": "<color=#E3E3E3>Cannot use AutoLoot (No Permission)</color>",
-  "Enabled": "<color=#E3E3E3>AutoLoot</color> <color=#91F527>Enabled</color>",
-  "Disabled": "<color=#E3E3E3>AutoLoot</color> <color=#F44350>Disabled</color>",
   "MessagesEnabled": "<color=#E3E3E3>AutoLoot messages</color> <color=#91F527>Enabled</color>",
   "MessagesDisabled": "<color=#E3E3E3>AutoLoot messages</color> <color=#F44350>Disabled</color>",
   "Looted": "<color=#E3E3E3>Auto-looted</color> <color=#91F527>{0}</color> <color=#E3E3E3>items</color>",
@@ -11,5 +9,9 @@
   "UI_Messages": "AUTO LOOT MESSAGES",
   "UI_On": "ON",
   "UI_Off": "OFF",
-  "UI_Close": "CLOSE"
+  "UI_Close": "CLOSE",
+  "AutoLootEnabled": "<color=#E3E3E3>AutoLoot</color> <color=#91F527>Enabled</color>",
+  "AutoLootDisabled": "<color=#E3E3E3>AutoLoot</color> <color=#F44350>Disabled</color>",
+  "UI_AutoLoot": "AUTO LOOT",
+  "Usage": "<color=#E3E3E3>Use</color> <color=#91F527>/{0} on</color> <color=#E3E3E3>or</color> <color=#91F527>/{0} off</color>"
 }

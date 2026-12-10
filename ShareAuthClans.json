@@ -18,5 +18,10 @@
   "RefreshUnknown": "<color=#E3E3E3>Clan</color> <color=#91F527>{0}</color> <color=#E3E3E3>was not found.</color>",
   "ShareCommandUsage": "<color=#E3E3E3>Share command usages:\n\n/share - Show current share settings\n/share refresh - Clear and reapply your clan's authorization\n/share refresh <id or tag> - Refresh one clan (admin)\n/share refresh all - Refresh every clan (admin)\n/share clans - Toggle clan sharing\n/share clans codes - Toggle sharing clan codes\n/share clans cupboards - Toggle sharing clan tool cupboards\n/share clans sam - Toggle sharing clan SAM turrets\n/share clans turrets - Toggle sharing clan auto turrets</color>",
   "ShareSettings": "<color=#E3E3E3>YOUR CURRENT SHARE SETTINGS:</color>\n\n<color=#E3E3E3>CLANS:</color> <color=#91F527>{0}</color>\n<color=#E3E3E3>  - CODES:</color> <color=#91F527>{1}</color>\n<color=#E3E3E3>  - CUPBOARDS:</color> <color=#91F527>{2}</color>\n<color=#E3E3E3>  - SAM:</color> <color=#91F527>{3}</color>\n<color=#E3E3E3>  - TURRETS:</color> <color=#91F527>{4}</color>\n\n<color=#E3E3E3>Use /share help to see command usages.</color>",
-  "TurretsPlaced": "<color=#E3E3E3>You have placed</color> <color=#91F527>{0}</color><color=#E3E3E3>/</color><color=#91F527>{1}</color> <color=#E3E3E3>of your allowed turrets!</color>"
+  "TurretsPlaced": "<color=#E3E3E3>You have placed</color> <color=#91F527>{0}</color><color=#E3E3E3>/</color><color=#91F527>{1}</color> <color=#E3E3E3>of your allowed turrets!</color>",
+  "AllyCupboardBlocked": "<color=#E3E3E3>You cannot access your ally's</color> <color=#91F527>Tool Cupboard</color><color=#E3E3E3>.</color>",
+  "ExtraTurretsRemoved": "<color=#E3E3E3>Extra turrets removed:</color> <color=#91F527>{0}</color>",
+  "SamSiteLimitReached": "<color=#E3E3E3>Your clan has reached its</color> <color=#91F527>SAM Site</color> <color=#E3E3E3>limit!</color>",
+  "TurretLimitReached": "<color=#E3E3E3>Your clan has reached its</color> <color=#91F527>Turret</color> <color=#E3E3E3>limit here!</color>",
+  "AllyLockBlocked": "<color=#E3E3E3>You cannot place a</color> <color=#91F527>Lock</color> <color=#E3E3E3>on your ally's door or tool cupboard.</color>"
 }
