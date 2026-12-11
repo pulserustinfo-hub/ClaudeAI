@@ -87,7 +87,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "nuclearr",
           "Chat Command": "",
           "Items": [
@@ -222,7 +222,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "nuclearw",
           "Chat Command": "",
           "Items": [
@@ -896,7 +896,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "nuclearb",
           "Chat Command": "",
           "Items": [
@@ -1008,7 +1008,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "fusionr",
           "Chat Command": "",
           "Items": [
@@ -1143,7 +1143,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "fusionw",
           "Chat Command": "",
           "Items": [
@@ -1628,7 +1628,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "fusionb",
           "Chat Command": "",
           "Items": [
@@ -1729,7 +1729,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "atomicr",
           "Chat Command": "",
           "Items": [
@@ -1864,7 +1864,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "atomicw",
           "Chat Command": "",
           "Items": [
@@ -2133,7 +2133,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "decayr",
           "Chat Command": "",
           "Items": [
@@ -2257,7 +2257,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "decayw",
           "Chat Command": "",
           "Items": [
@@ -2512,7 +2512,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "gammar",
           "Chat Command": "",
           "Items": [
@@ -2636,7 +2636,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
-          "Wipe Lock [sec]": 5400,
+          "Wipe Lock [sec]": 3600,
           "Command Name": "gammaw",
           "Chat Command": "",
           "Items": [
