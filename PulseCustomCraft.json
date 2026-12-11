@@ -1,0 +1,15 @@
+{
+  "UI_Header": "LOADOUT",
+  "UI_Save": "SAVE",
+  "UI_Craft": "CRAFT",
+  "UI_Wear": "WEAR",
+  "UI_Belt": "BELT",
+  "UI_LoadoutTitle": "LOADOUT #{0}",
+  "SelectSlotFirst": "<color=#E3E3E3>Select a</color> <color=#F44350>Loadout Slot</color> <color=#E3E3E3>first</color>",
+  "LoadoutSaved": "<color=#F44350>Loadout</color> <color=#E3E3E3>saved successfully</color>",
+  "NoLoadoutSaved": "<color=#E3E3E3>No loadout saved (Use</color> <color=#F44350>Save</color> <color=#E3E3E3>First)</color>",
+  "NotEnoughResources": "<color=#E3E3E3>Cannot craft loadout (</color><color=#F44350>Not Enough Resources</color><color=#E3E3E3>)</color>",
+  "UnableToCraft": "<color=#E3E3E3>Unable to craft:</color> <color=#F44350>{0}</color>",
+  "CraftCompleted": "<color=#F44350>Auto Craft</color> <color=#E3E3E3>has completed</color>",
+  "ContainerLocked": "<color=#E3E3E3>This</color> <color=#F44350>Container</color> <color=#E3E3E3>is locked</color>"
+}
