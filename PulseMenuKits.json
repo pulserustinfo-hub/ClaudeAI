@@ -87,6 +87,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "nuclearr",
           "Chat Command": "",
           "Items": [
@@ -97,6 +98,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -107,6 +109,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -117,6 +120,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -127,6 +131,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -137,6 +142,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -147,6 +153,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -157,6 +164,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -167,6 +175,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -177,6 +186,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -187,6 +197,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -197,6 +208,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -210,6 +222,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "nuclearw",
           "Chat Command": "",
           "Items": [
@@ -220,6 +233,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -230,6 +244,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -240,6 +255,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -250,6 +266,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -260,6 +277,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -270,6 +288,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -280,6 +299,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -290,6 +310,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -300,6 +321,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -310,6 +332,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -320,6 +343,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -330,6 +354,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -344,6 +369,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -354,6 +380,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -364,6 +391,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -374,6 +402,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": [
                 {
@@ -383,6 +412,7 @@
                   "Container": "main",
                   "Slot": 0,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -397,6 +427,7 @@
                   "Container": "main",
                   "Slot": 1,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -411,6 +442,7 @@
                   "Container": "main",
                   "Slot": 2,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -425,6 +457,7 @@
                   "Container": "main",
                   "Slot": 3,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -439,6 +472,7 @@
                   "Container": "main",
                   "Slot": 4,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -453,6 +487,7 @@
                   "Container": "main",
                   "Slot": 5,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -467,6 +502,7 @@
                   "Container": "main",
                   "Slot": 6,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -481,6 +517,7 @@
                   "Container": "main",
                   "Slot": 7,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -495,6 +532,7 @@
                   "Container": "main",
                   "Slot": 8,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -509,6 +547,7 @@
                   "Container": "main",
                   "Slot": 9,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -522,6 +561,7 @@
                   "Container": "main",
                   "Slot": 10,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -535,6 +575,7 @@
                   "Container": "main",
                   "Slot": 11,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -548,6 +589,7 @@
                   "Container": "main",
                   "Slot": 12,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -561,6 +603,7 @@
                   "Container": "main",
                   "Slot": 13,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -574,6 +617,7 @@
                   "Container": "main",
                   "Slot": 14,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -587,6 +631,7 @@
                   "Container": "main",
                   "Slot": 15,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -600,6 +645,7 @@
                   "Container": "main",
                   "Slot": 16,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -613,6 +659,7 @@
                   "Container": "main",
                   "Slot": 17,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -626,6 +673,7 @@
                   "Container": "main",
                   "Slot": 18,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -639,6 +687,7 @@
                   "Container": "main",
                   "Slot": 19,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -652,6 +701,7 @@
                   "Container": "main",
                   "Slot": 20,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [],
                   "Contents": []
                 },
@@ -662,6 +712,7 @@
                   "Container": "main",
                   "Slot": 21,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [],
                   "Contents": []
                 }
@@ -677,6 +728,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "nucleark",
           "Chat Command": "",
           "Items": [
@@ -687,6 +739,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -697,6 +750,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -707,6 +761,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -717,6 +772,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -727,6 +783,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -737,6 +794,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -747,6 +805,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -757,6 +816,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -767,6 +827,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -777,6 +838,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -787,6 +849,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -797,6 +860,7 @@
               "Container": "main",
               "Slot": 11,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -807,6 +871,7 @@
               "Container": "main",
               "Slot": 12,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -817,6 +882,7 @@
               "Container": "main",
               "Slot": 13,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -830,6 +896,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "nuclearb",
           "Chat Command": "",
           "Items": [
@@ -840,6 +907,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -850,6 +918,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -860,6 +929,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -870,6 +940,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -880,6 +951,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -890,6 +962,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -900,6 +973,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             }
@@ -934,6 +1008,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "fusionr",
           "Chat Command": "",
           "Items": [
@@ -944,6 +1019,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -954,6 +1030,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -964,6 +1041,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -974,6 +1052,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -984,6 +1063,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -994,6 +1074,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1004,6 +1085,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1014,6 +1096,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1024,6 +1107,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1034,6 +1118,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1044,6 +1129,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -1057,6 +1143,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "fusionw",
           "Chat Command": "",
           "Items": [
@@ -1067,6 +1154,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1077,6 +1165,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1087,6 +1176,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1097,6 +1187,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1107,6 +1198,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1117,6 +1209,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1127,6 +1220,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1137,6 +1231,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1147,6 +1242,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -1161,6 +1257,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1171,6 +1268,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1181,6 +1279,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1191,6 +1290,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": [
                 {
@@ -1200,6 +1300,7 @@
                   "Container": "main",
                   "Slot": 0,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1214,6 +1315,7 @@
                   "Container": "main",
                   "Slot": 1,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1228,6 +1330,7 @@
                   "Container": "main",
                   "Slot": 2,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1242,6 +1345,7 @@
                   "Container": "main",
                   "Slot": 3,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1256,6 +1360,7 @@
                   "Container": "main",
                   "Slot": 4,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -1269,6 +1374,7 @@
                   "Container": "main",
                   "Slot": 5,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -1282,6 +1388,7 @@
                   "Container": "main",
                   "Slot": 6,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -1295,6 +1402,7 @@
                   "Container": "main",
                   "Slot": 7,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -1308,6 +1416,7 @@
                   "Container": "main",
                   "Slot": 8,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -1321,6 +1430,7 @@
                   "Container": "main",
                   "Slot": 9,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -1334,6 +1444,7 @@
                   "Container": "main",
                   "Slot": 10,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [],
                   "Contents": []
                 }
@@ -1349,6 +1460,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "fusionk",
           "Chat Command": "",
           "Items": [
@@ -1359,6 +1471,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1369,6 +1482,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1379,6 +1493,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1389,6 +1504,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1399,6 +1515,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1409,6 +1526,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1419,6 +1537,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1429,6 +1548,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1439,6 +1559,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1449,6 +1570,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1459,6 +1581,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1469,6 +1592,7 @@
               "Container": "main",
               "Slot": 11,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1479,6 +1603,7 @@
               "Container": "main",
               "Slot": 12,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1489,6 +1614,7 @@
               "Container": "main",
               "Slot": 13,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -1502,6 +1628,7 @@
           "Icon Sprite": "assets/icons/explosion.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "fusionb",
           "Chat Command": "",
           "Items": [
@@ -1512,6 +1639,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1522,6 +1650,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1532,6 +1661,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1542,6 +1672,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1552,6 +1683,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1562,6 +1694,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             }
@@ -1596,6 +1729,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "atomicr",
           "Chat Command": "",
           "Items": [
@@ -1606,6 +1740,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1616,6 +1751,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1626,6 +1762,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1636,6 +1773,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1646,6 +1784,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1656,6 +1795,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1666,6 +1806,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1676,6 +1817,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1686,6 +1828,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1696,6 +1839,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1706,6 +1850,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -1719,6 +1864,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "atomicw",
           "Chat Command": "",
           "Items": [
@@ -1729,6 +1875,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1739,6 +1886,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1749,6 +1897,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1759,6 +1908,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1769,6 +1919,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1779,6 +1930,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1789,6 +1941,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1799,6 +1952,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1809,6 +1963,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -1823,6 +1978,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1833,6 +1989,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -1843,6 +2000,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1853,6 +2011,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": [
                 {
@@ -1862,6 +2021,7 @@
                   "Container": "main",
                   "Slot": 0,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1876,6 +2036,7 @@
                   "Container": "main",
                   "Slot": 1,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -1890,6 +2051,7 @@
                   "Container": "main",
                   "Slot": 2,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -1903,6 +2065,7 @@
                   "Container": "main",
                   "Slot": 3,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -1916,6 +2079,7 @@
                   "Container": "main",
                   "Slot": 4,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -1929,6 +2093,7 @@
                   "Container": "main",
                   "Slot": 5,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -1968,6 +2133,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "decayr",
           "Chat Command": "",
           "Items": [
@@ -1978,6 +2144,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1988,6 +2155,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -1998,6 +2166,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2008,6 +2177,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2018,6 +2188,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2028,6 +2199,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2038,6 +2210,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2048,6 +2221,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2058,6 +2232,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2068,6 +2243,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -2081,6 +2257,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "decayw",
           "Chat Command": "",
           "Items": [
@@ -2091,6 +2268,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2101,6 +2279,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2111,6 +2290,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2121,6 +2301,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2131,6 +2312,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2141,6 +2323,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2151,6 +2334,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2161,6 +2345,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2171,6 +2356,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -2185,6 +2371,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2195,6 +2382,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2205,6 +2393,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2215,6 +2404,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": [
                 {
@@ -2224,6 +2414,7 @@
                   "Container": "main",
                   "Slot": 0,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -2238,6 +2429,7 @@
                   "Container": "main",
                   "Slot": 1,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -2252,6 +2444,7 @@
                   "Container": "main",
                   "Slot": 2,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -2265,6 +2458,7 @@
                   "Container": "main",
                   "Slot": 3,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -2278,6 +2472,7 @@
                   "Container": "main",
                   "Slot": 4,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -2317,6 +2512,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "gammar",
           "Chat Command": "",
           "Items": [
@@ -2327,6 +2523,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2337,6 +2534,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2347,6 +2545,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2357,6 +2556,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2367,6 +2567,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2377,6 +2578,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2387,6 +2589,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2397,6 +2600,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2407,6 +2611,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2417,6 +2622,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -2430,6 +2636,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 7200,
           "Command Name": "gammaw",
           "Chat Command": "",
           "Items": [
@@ -2440,6 +2647,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -2454,6 +2662,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight"
@@ -2467,6 +2676,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.8x.scope"
               ],
@@ -2479,6 +2689,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2489,6 +2700,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2499,6 +2711,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2509,6 +2722,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2519,6 +2733,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2529,6 +2744,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2539,6 +2755,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2549,6 +2766,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2559,6 +2777,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2569,6 +2788,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -2583,6 +2803,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2593,6 +2814,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -2603,6 +2825,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -2637,6 +2860,7 @@
           "Icon Sprite": "assets/icons/construction.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "raidera",
           "Chat Command": "",
           "Items": [
@@ -2647,6 +2871,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2657,6 +2882,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2667,6 +2893,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2677,6 +2904,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2687,6 +2915,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2697,6 +2926,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2707,6 +2937,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2717,6 +2948,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2727,6 +2959,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2737,6 +2970,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -2750,6 +2984,7 @@
           "Icon Sprite": "assets/icons/radiation.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "raiderh",
           "Chat Command": "",
           "Items": [
@@ -2760,6 +2995,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2770,6 +3006,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2780,6 +3017,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2790,6 +3028,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2800,6 +3039,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2810,6 +3050,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2820,6 +3061,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2830,6 +3072,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2840,6 +3083,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2850,6 +3094,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2860,6 +3105,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2870,6 +3116,7 @@
               "Container": "main",
               "Slot": 11,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2880,6 +3127,7 @@
               "Container": "main",
               "Slot": 12,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2890,6 +3138,7 @@
               "Container": "main",
               "Slot": 13,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2900,6 +3149,7 @@
               "Container": "main",
               "Slot": 14,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2910,6 +3160,7 @@
               "Container": "main",
               "Slot": 15,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2920,6 +3171,7 @@
               "Container": "main",
               "Slot": 16,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2930,6 +3182,7 @@
               "Container": "main",
               "Slot": 17,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2940,6 +3193,7 @@
               "Container": "main",
               "Slot": 18,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2950,6 +3204,7 @@
               "Container": "main",
               "Slot": 19,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -2963,6 +3218,7 @@
           "Icon Sprite": "assets/icons/electric.png",
           "Cooldown [sec]": 64800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "raiders",
           "Chat Command": "",
           "Items": [
@@ -2973,6 +3229,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2983,6 +3240,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -2993,6 +3251,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3003,6 +3262,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3013,6 +3273,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3023,6 +3284,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3033,6 +3295,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3043,6 +3306,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3053,6 +3317,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -3087,6 +3352,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "leaderr",
           "Chat Command": "",
           "Items": [
@@ -3097,6 +3363,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3107,6 +3374,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3117,6 +3385,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3127,6 +3396,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3137,6 +3407,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3147,6 +3418,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3157,6 +3429,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3167,6 +3440,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3177,6 +3451,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -3190,6 +3465,7 @@
           "Icon Sprite": "assets/icons/weapon.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "leaderw",
           "Chat Command": "",
           "Items": [
@@ -3200,6 +3476,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -3210,6 +3487,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3220,6 +3498,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3230,6 +3509,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3240,6 +3520,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3250,6 +3531,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3260,6 +3542,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3270,6 +3553,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3280,6 +3564,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3290,6 +3575,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3300,6 +3586,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3310,6 +3597,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -3324,6 +3612,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -3334,6 +3623,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -3344,6 +3634,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3354,6 +3645,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": [
                 {
@@ -3363,6 +3655,7 @@
                   "Container": "main",
                   "Slot": 0,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3377,6 +3670,7 @@
                   "Container": "main",
                   "Slot": 1,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3391,6 +3685,7 @@
                   "Container": "main",
                   "Slot": 2,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3405,6 +3700,7 @@
                   "Container": "main",
                   "Slot": 3,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3419,6 +3715,7 @@
                   "Container": "main",
                   "Slot": 4,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3433,6 +3730,7 @@
                   "Container": "main",
                   "Slot": 5,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3447,6 +3745,7 @@
                   "Container": "main",
                   "Slot": 6,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3461,6 +3760,7 @@
                   "Container": "main",
                   "Slot": 7,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3475,6 +3775,7 @@
                   "Container": "main",
                   "Slot": 8,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight",
@@ -3489,6 +3790,7 @@
                   "Container": "main",
                   "Slot": 9,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3502,6 +3804,7 @@
                   "Container": "main",
                   "Slot": 10,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3515,6 +3818,7 @@
                   "Container": "main",
                   "Slot": 11,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3528,6 +3832,7 @@
                   "Container": "main",
                   "Slot": 12,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3541,6 +3846,7 @@
                   "Container": "main",
                   "Slot": 13,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3554,6 +3860,7 @@
                   "Container": "main",
                   "Slot": 14,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.holosight",
                     "weapon.mod.lasersight"
@@ -3567,6 +3874,7 @@
                   "Container": "main",
                   "Slot": 15,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -3580,6 +3888,7 @@
                   "Container": "main",
                   "Slot": 16,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -3593,6 +3902,7 @@
                   "Container": "main",
                   "Slot": 17,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -3606,6 +3916,7 @@
                   "Container": "main",
                   "Slot": 18,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -3619,6 +3930,7 @@
                   "Container": "main",
                   "Slot": 19,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [
                     "weapon.mod.8x.scope",
                     "weapon.mod.lasersight"
@@ -3632,6 +3944,7 @@
                   "Container": "main",
                   "Slot": 20,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [],
                   "Contents": []
                 },
@@ -3642,6 +3955,7 @@
                   "Container": "main",
                   "Slot": 21,
                   "Blueprint": false,
+                  "Single Stack": false,
                   "Attachments": [],
                   "Contents": []
                 }
@@ -3657,6 +3971,7 @@
           "Icon Sprite": "assets/icons/tools.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "leaderk",
           "Chat Command": "",
           "Items": [
@@ -3667,6 +3982,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3677,6 +3993,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3687,6 +4004,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3697,6 +4015,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3707,6 +4026,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3717,6 +4037,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3727,6 +4048,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3737,6 +4059,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3747,6 +4070,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3757,6 +4081,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3767,6 +4092,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3777,6 +4103,7 @@
               "Container": "main",
               "Slot": 11,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3787,6 +4114,7 @@
               "Container": "main",
               "Slot": 12,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -3800,6 +4128,7 @@
           "Icon Sprite": "assets/icons/electric.png",
           "Cooldown [sec]": 86400,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "leaders",
           "Chat Command": "",
           "Items": [
@@ -3810,6 +4139,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3820,6 +4150,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3830,6 +4161,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3840,6 +4172,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3850,6 +4183,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3860,6 +4194,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3870,6 +4205,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3880,6 +4216,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -3890,6 +4227,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -3913,6 +4251,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 5400,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "bunker",
         "Chat Command": "",
         "Items": [
@@ -3923,6 +4262,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -3937,6 +4277,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -3947,6 +4288,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -3957,6 +4299,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -3967,6 +4310,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -3977,6 +4321,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -3987,6 +4332,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -3997,6 +4343,7 @@
             "Container": "main",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4007,6 +4354,7 @@
             "Container": "main",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4017,6 +4365,7 @@
             "Container": "main",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4027,6 +4376,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4037,6 +4387,7 @@
             "Container": "main",
             "Slot": 8,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -4057,6 +4408,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 7200,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "engineer",
         "Chat Command": "",
         "Items": [
@@ -4067,6 +4419,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -4081,6 +4434,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4091,6 +4445,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4101,6 +4456,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4111,6 +4467,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4121,6 +4478,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4131,6 +4489,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4141,6 +4500,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4151,6 +4511,7 @@
             "Container": "wear",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4161,6 +4522,7 @@
             "Container": "wear",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4171,6 +4533,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4181,6 +4544,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4191,6 +4555,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4201,6 +4566,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4211,6 +4577,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4221,6 +4588,7 @@
             "Container": "main",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4231,6 +4599,7 @@
             "Container": "main",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4241,6 +4610,7 @@
             "Container": "main",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4251,6 +4621,7 @@
             "Container": "main",
             "Slot": 8,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4261,6 +4632,7 @@
             "Container": "main",
             "Slot": 9,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4271,6 +4643,7 @@
             "Container": "main",
             "Slot": 10,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4281,6 +4654,7 @@
             "Container": "main",
             "Slot": 11,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4291,6 +4665,7 @@
             "Container": "main",
             "Slot": 12,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -4311,6 +4686,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 5400,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "scavenger",
         "Chat Command": "",
         "Items": [
@@ -4321,6 +4697,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -4335,6 +4712,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4345,6 +4723,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4355,6 +4734,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4365,6 +4745,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4375,6 +4756,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4385,6 +4767,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4395,6 +4778,7 @@
             "Container": "main",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4405,6 +4789,7 @@
             "Container": "main",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4415,6 +4800,7 @@
             "Container": "main",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4425,6 +4811,7 @@
             "Container": "main",
             "Slot": 8,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4435,6 +4822,7 @@
             "Container": "main",
             "Slot": 9,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4445,6 +4833,7 @@
             "Container": "main",
             "Slot": 10,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4455,6 +4844,7 @@
             "Container": "main",
             "Slot": 11,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4465,6 +4855,7 @@
             "Container": "main",
             "Slot": 12,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4475,6 +4866,7 @@
             "Container": "main",
             "Slot": 13,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4485,6 +4877,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4495,6 +4888,7 @@
             "Container": "wear",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4505,6 +4899,7 @@
             "Container": "main",
             "Slot": 14,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -4525,6 +4920,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "mercenary",
         "Chat Command": "",
         "Items": [
@@ -4535,6 +4931,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -4549,6 +4946,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4559,6 +4957,7 @@
             "Container": "belt",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4569,6 +4968,7 @@
             "Container": "belt",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.8x.scope",
               "weapon.mod.lasersight",
@@ -4583,6 +4983,7 @@
             "Container": "belt",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4593,6 +4994,7 @@
             "Container": "belt",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4603,6 +5005,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4613,6 +5016,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4623,6 +5027,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4633,6 +5038,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4643,6 +5049,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4653,6 +5060,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4663,6 +5071,7 @@
             "Container": "wear",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4673,6 +5082,7 @@
             "Container": "wear",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4683,6 +5093,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -4703,6 +5114,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 18000,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 3600,
         "Command Name": "militia",
         "Chat Command": "",
         "Items": [
@@ -4713,6 +5125,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.silencer",
               "weapon.mod.small.scope",
@@ -4727,6 +5140,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4737,6 +5151,7 @@
             "Container": "belt",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4747,6 +5162,7 @@
             "Container": "belt",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4757,6 +5173,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4767,6 +5184,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4777,6 +5195,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4787,6 +5206,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4797,6 +5217,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4807,6 +5228,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4817,6 +5239,7 @@
             "Container": "wear",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4827,6 +5250,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4837,6 +5261,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -4847,6 +5272,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4857,6 +5283,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4867,6 +5294,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4877,6 +5305,7 @@
             "Container": "main",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4887,6 +5316,7 @@
             "Container": "main",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4897,6 +5327,7 @@
             "Container": "main",
             "Slot": 7,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4907,6 +5338,7 @@
             "Container": "main",
             "Slot": 8,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -4917,6 +5349,7 @@
             "Container": "main",
             "Slot": 9,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           }
@@ -4943,6 +5376,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 21600,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "gemk",
           "Chat Command": "",
           "Items": [
@@ -4953,6 +5387,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -4963,6 +5398,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -4973,6 +5409,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -4983,6 +5420,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -4993,6 +5431,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5003,6 +5442,7 @@
               "Container": "main",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5013,6 +5453,7 @@
               "Container": "main",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5023,6 +5464,7 @@
               "Container": "main",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5033,6 +5475,7 @@
               "Container": "main",
               "Slot": 8,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5043,6 +5486,7 @@
               "Container": "main",
               "Slot": 9,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5053,6 +5497,7 @@
               "Container": "main",
               "Slot": 10,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5063,6 +5508,7 @@
               "Container": "main",
               "Slot": 11,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5073,6 +5519,7 @@
               "Container": "main",
               "Slot": 12,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5083,6 +5530,7 @@
               "Container": "main",
               "Slot": 13,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -5097,6 +5545,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 5400,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "gemf",
           "Chat Command": "",
           "Items": [
@@ -5107,6 +5556,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5117,6 +5567,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5127,6 +5578,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5137,6 +5589,7 @@
               "Container": "main",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5147,6 +5600,7 @@
               "Container": "main",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5157,6 +5611,7 @@
               "Container": "wear",
               "Slot": 7,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -5181,6 +5636,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 1800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "gemt3",
           "Chat Command": "",
           "Items": [
@@ -5191,6 +5647,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -5205,6 +5662,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -5215,6 +5673,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -5225,6 +5684,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.small.scope",
                 "weapon.mod.lasersight"
@@ -5238,6 +5698,7 @@
               "Container": "belt",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5248,6 +5709,7 @@
               "Container": "belt",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5258,6 +5720,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5268,6 +5731,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5278,6 +5742,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5288,6 +5753,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5298,6 +5764,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5308,6 +5775,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5318,6 +5786,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5328,6 +5797,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             }
@@ -5342,6 +5812,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 1800,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "gemt2",
           "Chat Command": "",
           "Items": [
@@ -5352,6 +5823,7 @@
               "Container": "belt",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [
                 "weapon.mod.holosight",
                 "weapon.mod.lasersight",
@@ -5366,6 +5838,7 @@
               "Container": "belt",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -5376,6 +5849,7 @@
               "Container": "belt",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             },
@@ -5386,6 +5860,7 @@
               "Container": "belt",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5396,6 +5871,7 @@
               "Container": "wear",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5406,6 +5882,7 @@
               "Container": "wear",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5416,6 +5893,7 @@
               "Container": "wear",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5426,6 +5904,7 @@
               "Container": "wear",
               "Slot": 3,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5436,6 +5915,7 @@
               "Container": "wear",
               "Slot": 4,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5446,6 +5926,7 @@
               "Container": "wear",
               "Slot": 5,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5456,6 +5937,7 @@
               "Container": "wear",
               "Slot": 6,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5466,6 +5948,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": true,
               "Attachments": [],
               "Contents": []
             }
@@ -5480,6 +5963,7 @@
           "Icon Sprite": "assets/icons/resource.png",
           "Cooldown [sec]": 7200,
           "Max Claims Per Wipe": 0,
+          "Wipe Lock [sec]": 0,
           "Command Name": "gemtea",
           "Chat Command": "",
           "Items": [
@@ -5490,6 +5974,7 @@
               "Container": "main",
               "Slot": 0,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5500,6 +5985,7 @@
               "Container": "main",
               "Slot": 1,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             },
@@ -5510,6 +5996,7 @@
               "Container": "main",
               "Slot": 2,
               "Blueprint": false,
+              "Single Stack": false,
               "Attachments": [],
               "Contents": []
             }
@@ -5524,6 +6011,7 @@
       "Name": "STARTER",
       "Subtitle": "WE ALL STARTED SOMEWHERE",
       "Permission": "",
+      "Show When Locked": false,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5534,6 +6022,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 86400,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "starter",
         "Chat Command": "",
         "Items": [
@@ -5544,6 +6033,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5554,6 +6044,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5564,6 +6055,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5574,6 +6066,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5584,6 +6077,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5594,6 +6088,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5604,6 +6099,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.lasersight"
             ],
@@ -5616,6 +6112,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -5626,6 +6123,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -5636,6 +6134,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5646,6 +6145,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5656,6 +6156,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           }
@@ -5667,6 +6168,7 @@
       "Name": "TOOLS",
       "Subtitle": "THE GRIND STARTS HERE",
       "Permission": "",
+      "Show When Locked": false,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5677,6 +6179,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 3600,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "tools",
         "Chat Command": "",
         "Items": [
@@ -5687,6 +6190,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5697,6 +6201,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5707,6 +6212,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5717,6 +6223,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5727,6 +6234,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           }
@@ -5738,6 +6246,7 @@
       "Name": "MEDIC",
       "Subtitle": "YOU THAT DOWN BAD",
       "Permission": "",
+      "Show When Locked": false,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5748,6 +6257,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "medic",
         "Chat Command": "",
         "Items": [
@@ -5758,6 +6268,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -5768,6 +6279,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -5779,6 +6291,7 @@
       "Name": "BAGS",
       "Subtitle": "BED TIME IS IT...",
       "Permission": "",
+      "Show When Locked": false,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5789,6 +6302,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 1800,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "bags",
         "Chat Command": "",
         "Items": [
@@ -5799,6 +6313,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5809,6 +6324,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           }
@@ -5820,6 +6336,7 @@
       "Name": "VERIFIED",
       "Subtitle": "DISCORD & STEAM LINKED KIT",
       "Permission": "pulsemenu.free.verified",
+      "Show When Locked": true,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5830,6 +6347,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 900,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "verified",
         "Chat Command": "",
         "Items": [
@@ -5840,6 +6358,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5850,6 +6369,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5860,6 +6380,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5870,6 +6391,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5880,6 +6402,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5890,6 +6413,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5900,6 +6424,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -5914,6 +6439,7 @@
             "Container": "belt",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -5924,6 +6450,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -5934,6 +6461,7 @@
             "Container": "belt",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5944,6 +6472,7 @@
             "Container": "belt",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5954,6 +6483,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -5965,6 +6495,7 @@
       "Name": "BOOSTER",
       "Subtitle": "#PULSATORS",
       "Permission": "pulsemenu.free.booster",
+      "Show When Locked": true,
       "Title Colour": "#8C8C8C",
       "Border Colour": "#505050",
       "Kit": {
@@ -5975,6 +6506,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 43200,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 7200,
         "Command Name": "booster",
         "Chat Command": "",
         "Items": [
@@ -5985,6 +6517,7 @@
             "Container": "main",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -5995,6 +6528,7 @@
             "Container": "main",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -6005,6 +6539,7 @@
             "Container": "main",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6015,6 +6550,7 @@
             "Container": "main",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6025,6 +6561,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6035,6 +6572,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6045,6 +6583,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6055,6 +6594,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6065,6 +6605,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6075,6 +6616,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6085,6 +6627,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -6099,6 +6642,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
@@ -6120,6 +6664,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 0,
         "Max Claims Per Wipe": 0,
+        "Wipe Lock [sec]": 0,
         "Command Name": "ak",
         "Chat Command": "ak",
         "Items": [
@@ -6130,6 +6675,7 @@
             "Container": "belt",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.holosight",
               "weapon.mod.lasersight",
@@ -6144,6 +6690,7 @@
             "Container": "belt",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -6154,6 +6701,7 @@
             "Container": "belt",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           },
@@ -6164,6 +6712,7 @@
             "Container": "belt",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [
               "weapon.mod.small.scope",
               "weapon.mod.lasersight"
@@ -6177,6 +6726,7 @@
             "Container": "belt",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6187,6 +6737,7 @@
             "Container": "belt",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6197,6 +6748,7 @@
             "Container": "wear",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6207,6 +6759,7 @@
             "Container": "wear",
             "Slot": 1,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6217,6 +6770,7 @@
             "Container": "wear",
             "Slot": 2,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6227,6 +6781,7 @@
             "Container": "wear",
             "Slot": 3,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6237,6 +6792,7 @@
             "Container": "wear",
             "Slot": 4,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6247,6 +6803,7 @@
             "Container": "wear",
             "Slot": 5,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6257,6 +6814,7 @@
             "Container": "wear",
             "Slot": 6,
             "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           },
@@ -6267,6 +6825,7 @@
             "Container": "main",
             "Slot": 0,
             "Blueprint": false,
+            "Single Stack": true,
             "Attachments": [],
             "Contents": []
           }
