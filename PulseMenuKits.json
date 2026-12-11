@@ -6515,7 +6515,7 @@
             "Amount": 1500,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 1,
+            "Slot": 0,
             "Blueprint": false,
             "Single Stack": false,
             "Attachments": [],
@@ -6526,7 +6526,7 @@
             "Amount": 256,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 2,
+            "Slot": 1,
             "Blueprint": false,
             "Single Stack": true,
             "Attachments": [],
@@ -6534,6 +6534,17 @@
           },
           {
             "Shortname": "wood",
+            "Amount": 100000,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 2,
+            "Blueprint": false,
+            "Single Stack": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "stones",
             "Amount": 100000,
             "Skin Id": 0,
             "Container": "main",
@@ -6643,6 +6654,17 @@
             "Slot": 1,
             "Blueprint": false,
             "Single Stack": true,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "barricade.wood.cover",
+            "Amount": 10,
+            "Skin Id": 0,
+            "Container": "belt",
+            "Slot": 2,
+            "Blueprint": false,
+            "Single Stack": false,
             "Attachments": [],
             "Contents": []
           }
