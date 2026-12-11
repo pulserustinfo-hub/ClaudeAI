@@ -6506,7 +6506,7 @@
         "Icon Sprite": "assets/icons/resource.png",
         "Cooldown [sec]": 43200,
         "Max Claims Per Wipe": 0,
-        "Wipe Lock [sec]": 7200,
+        "Wipe Lock [sec]": 3600,
         "Command Name": "booster",
         "Chat Command": "",
         "Items": [
