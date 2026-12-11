@@ -4841,7 +4841,7 @@
             "Contents": []
           },
           {
-            "Shortname": "heavy.plate.helmet",
+            "Shortname": "ballistic.helmet",
             "Amount": 1,
             "Skin Id": 0,
             "Container": "main",
@@ -4851,7 +4851,7 @@
             "Contents": []
           },
           {
-            "Shortname": "weapon.mod.8x.scope",
+            "Shortname": "ballistic.vest",
             "Amount": 1,
             "Skin Id": 0,
             "Container": "main",
@@ -4861,11 +4861,31 @@
             "Contents": []
           },
           {
+            "Shortname": "ballistic.legarmor",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 4,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
+            "Shortname": "weapon.mod.8x.scope",
+            "Amount": 1,
+            "Skin Id": 0,
+            "Container": "main",
+            "Slot": 5,
+            "Blueprint": false,
+            "Attachments": [],
+            "Contents": []
+          },
+          {
             "Shortname": "bed",
             "Amount": 3,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 4,
+            "Slot": 6,
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
@@ -4875,7 +4895,7 @@
             "Amount": 50000,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 5,
+            "Slot": 7,
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
@@ -4885,7 +4905,7 @@
             "Amount": 50000,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 6,
+            "Slot": 8,
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
@@ -4895,7 +4915,7 @@
             "Amount": 1000,
             "Skin Id": 0,
             "Container": "main",
-            "Slot": 7,
+            "Slot": 9,
             "Blueprint": false,
             "Attachments": [],
             "Contents": []
